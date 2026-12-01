@@ -1,0 +1,4292 @@
+<!DOCTYPE html>
+<html lang="gu">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>કૃષિ મિત્ર ગુજરાત</title>
+  <style>
+    :root {
+      --bg-page: #f4f8f5;
+      --bg-card: #ffffff;
+      --border-soft: rgba(16, 185, 129, 0.22);
+      --border-strong: rgba(5, 150, 105, 0.38);
+      --emerald: #059669;
+      --emerald-bright: #10b981;
+      --amber: #f59e0b;
+      --orange: #ea580c;
+      --sky: #0284c7;
+      --violet: #7c3aed;
+      --rose: #e11d48;
+      --text-main: #0f2920;
+      --text-sub: #4b6b5e;
+      --shadow-card: 0 12px 28px -10px rgba(6, 78, 59, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+    }
+
+    body {
+      font-family: "Noto Sans Gujarati", "Nirmala UI", "Segoe UI", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 8%, rgba(245, 158, 11, 0.12), transparent 40%),
+        var(--bg-page);
+      min-height: 100vh;
+      padding-bottom: 104px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    .q-tile,
+    .crop-pill-btn,
+    .v-preset,
+    .chip,
+    .btn-call,
+    .scheme-item,
+    .trend-pill-card,
+    .custom-dd-trigger {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    button:active,
+    .q-tile:active,
+    .crop-pill-btn:active,
+    .v-preset:active,
+    .chip:active,
+    .btn-call:active,
+    .scheme-item:active,
+    .trend-pill-card:active,
+    .custom-dd-trigger:active {
+      transform: scale(0.92) !important;
+    }
+
+    button.btn-pop-anim {
+      animation: btnSpringPulse 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes btnSpringPulse {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .custom-dd {
+      position: relative;
+      width: 100%;
+    }
+
+    .custom-dd.compact {
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .custom-dd-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1.5px solid #a7f3d0;
+      background: linear-gradient(145deg, #ffffff, #f0fdf4);
+      color: #064e3b;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -8px rgba(5, 150, 105, 0.25);
+      text-align: left;
+    }
+
+    .custom-dd-trigger:hover {
+      border-color: #10b981;
+      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.35);
+    }
+
+    .custom-dd.compact .custom-dd-trigger {
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(236, 253, 245, 0.92));
+      color: #047857;
+      border: 1.5px solid #fef3c7;
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.25);
+      width: auto;
+    }
+
+    .custom-dd-arrow {
+      font-size: 11px;
+      color: #059669;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+
+    .custom-dd.open .custom-dd-arrow {
+      transform: rotate(180deg);
+    }
+
+    .custom-dd-menu {
+      display: none;
+      position: fixed;
+      z-index: 2600;
+      min-width: 185px;
+      max-width: 320px;
+      max-height: 250px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 38px -10px rgba(4, 120, 87, 0.35), 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .custom-dd-menu.open {
+      display: block;
+      animation: ddPopOpen 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes ddPopOpen {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .custom-dd-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: #0f2920;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .custom-dd-item:hover {
+      background: #ecfdf5;
+      color: #047857;
+      transform: translateX(3px);
+    }
+
+    .custom-dd-item.selected {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .app-shell {
+      max-width: 500px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .app-shell.app-launch-anim {
+      animation: appHeroLaunch 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes appHeroLaunch {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(28px);
+        filter: blur(4px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.02) translateY(-4px);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    .app-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px 8px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #11241c;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #059669;
+      margin-top: 1px;
+      font-weight: 700;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .topbar-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #d1fae5;
+      background: #ffffff;
+      color: #1f3b2e;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      padding: 0;
+    }
+
+    .profile-corner-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      background: linear-gradient(135deg, #4b725b, #2f5742);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px -4px rgba(31, 69, 49, 0.45);
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .top-hero {
+      margin: 4px 14px 10px;
+      padding: 17px 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #047857 0%, #10b981 58%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 16px 32px -12px rgba(5, 150, 105, 0.4);
+      position: relative;
+      overflow: visible;
+      z-index: 20;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .hero-card-sub {
+      font-size: 11.5px;
+      color: #fef3c7;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .weather-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 13px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .w-pill {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: pageSwitchIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active .card,
+    .screen.active .q-tile,
+    .screen.active .sec-head {
+      animation: cardStaggerUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .screen.active .quick-grid .q-tile:nth-child(1) { animation-delay: 0.03s; }
+    .screen.active .quick-grid .q-tile:nth-child(2) { animation-delay: 0.06s; }
+    .screen.active .quick-grid .q-tile:nth-child(3) { animation-delay: 0.09s; }
+    .screen.active .quick-grid .q-tile:nth-child(4) { animation-delay: 0.12s; }
+    .screen.active .quick-grid .q-tile:nth-child(5) { animation-delay: 0.15s; }
+    .screen.active .quick-grid .q-tile:nth-child(6) { animation-delay: 0.18s; }
+
+    @keyframes pageSwitchIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardStaggerUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px 6px;
+    }
+
+    .sec-head h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .sec-tag {
+      font-size: 11px;
+      color: #047857;
+      background: #d1fae5;
+      border: 1px solid #6ee7b7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--bg-card);
+      margin: 10px 14px;
+      padding: 16px;
+      border-radius: 22px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* CLEAN WELCOME / ONBOARDING PAGE */
+    .auth-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: #ffffff;
+      overflow-y: auto;
+      padding: 24px 20px 36px;
+    }
+
+    .auth-overlay.open {
+      display: block;
+      animation: pageSwitchIn 0.35s ease;
+    }
+
+    .auth-box {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .auth-logo-wrap {
+      width: 82px;
+      height: 82px;
+      margin: 4px auto 14px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ecfdf5, #fef3c7);
+      border: 1.5px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.22);
+    }
+
+    .auth-heading {
+      text-align: center;
+      font-size: 21px;
+      font-weight: 800;
+      color: #047857;
+      margin: 0 0 4px;
+    }
+
+    .auth-sub {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .onb-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .onb-input-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 0 13px;
+      background: #ffffff;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .onb-input-box:focus-within {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+
+    .onb-prefix {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e293b;
+      padding-right: 10px;
+      border-right: 1px solid #e2e8f0;
+      user-select: none;
+    }
+
+    .onb-input-box input {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      margin-bottom: 0 !important;
+      padding: 12px 0 !important;
+      width: 100%;
+      font-size: 14px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .onb-input-box .custom-dd .custom-dd-trigger {
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 11px 0 !important;
+    }
+
+    .onb-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .onb-terms-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 6px 0 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .onb-terms-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #059669;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .onb-terms-row a {
+      color: #2563eb;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .onb-submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 14px;
+      background: #e2e8f0;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .onb-submit-btn.ready {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 22px -8px rgba(5, 150, 105, 0.5);
+    }
+
+    .onb-footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 24px;
+      font-weight: 600;
+    }
+
+    /* BOX-LESS FULL-SCREEN GROWING TREE LOADER */
+    .sprout-loader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.25), transparent 58%),
+        radial-gradient(circle at 50% 72%, rgba(251, 191, 36, 0.16), transparent 50%),
+        linear-gradient(180deg, #e6f9ef 0%, #f4fbf7 55%, #fef9e7 100%);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 1;
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sprout-loader-overlay.open {
+      display: flex;
+    }
+
+    .sprout-loader-overlay.fade-out {
+      opacity: 0;
+      transform: scale(1.22);
+      pointer-events: none;
+    }
+
+    .tree-canvas-svg {
+      width: 220px;
+      height: 220px;
+      overflow: visible;
+    }
+
+    .tree-trunk-grow {
+      transform-origin: 110px 182px;
+      animation: trunkRise 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tree-branch-l {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      animation: drawBranch 3.5s ease forwards;
+      animation-delay: 0.75s;
+    }
+
+    .tree-branch-r {
+      stroke-dasharray: 90;
+      stroke-dashoffset: 90;
+      animation: drawBranch 3.5s ease forwards;
+      animation-delay: 1.05s;
+    }
+
+    .leaf-cluster-1 {
+      transform-origin: 72px 104px;
+      opacity: 0;
+      animation: popLeaf 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 1.2s;
+    }
+
+    .leaf-cluster-2 {
+      transform-origin: 148px 96px;
+      opacity: 0;
+      animation: popLeaf 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 1.55s;
+    }
+
+    .leaf-cluster-top {
+      transform-origin: 110px 58px;
+      opacity: 0;
+      animation: popLeaf 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 1.9s;
+    }
+
+    .blossom-dot {
+      opacity: 0;
+      animation: popFlower 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: 2.35s;
+    }
+
+    @keyframes trunkRise {
+      0% { transform: scaleY(0.08); }
+      45% { transform: scaleY(0.75); }
+      80% { transform: scaleY(1); }
+      100% { transform: scaleY(1.03); }
+    }
+
+    @keyframes drawBranch {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes popLeaf {
+      0% { opacity: 0; transform: scale(0.15); }
+      75% { opacity: 1; transform: scale(1.12); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes popFlower {
+      0% { opacity: 0; transform: scale(0); }
+      70% { opacity: 1; transform: scale(1.25); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .loader-caption-main {
+      margin-top: 10px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #064e3b;
+      text-align: center;
+    }
+
+    .loader-caption-sub {
+      font-size: 12.5px;
+      color: #059669;
+      font-weight: 700;
+      margin-top: 3px;
+      text-align: center;
+    }
+
+    .sprout-progress-track {
+      width: 210px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(5, 150, 105, 0.16);
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .sprout-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #10b981, #f59e0b);
+      animation: fillBar 3.5s linear forwards;
+    }
+
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* SOWING & IRRIGATION CALENDAR CARDS */
+    .cal-milestone-row {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .cal-milestone-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .cal-day-pill {
+      min-width: 68px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 1px solid #6ee7b7;
+      color: #047857;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .cal-day-pill.water {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .cal-day-pill.fert {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-color: #fcd34d;
+      color: #b45309;
+    }
+
+    .cal-date-str {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .cal-task-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* SEASONAL CROP SELECTION GUIDE CARDS */
+    .season-crop-card {
+      background: #f8fafc;
+      border: 1.5px solid #d1fae5;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .season-crop-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #064e3b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .season-crop-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      white-space: nowrap;
+    }
+
+    .season-crop-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 4px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    /* HELPLINE DIRECTORY CARDS */
+    .helpline-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .helpline-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .helpline-cat-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .helpline-cat-badge.emerg {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+
+    .helpline-cat-badge.vet {
+      background: #f0f9ff;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+
+    .helpline-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .helpline-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .helpline-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: #059669;
+      margin-top: 4px;
+    }
+
+    .profile-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .p-stat {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .p-stat-lbl {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .p-stat-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #064e3b;
+      margin-top: 2px;
+    }
+
+    /* 6 COLORFUL QUICK TILES ON HOME (3x2 GRID LIKE REFERENCE) */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin: 8px 14px 12px;
+    }
+
+    .q-tile {
+      border-radius: 22px;
+      padding: 15px 14px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      font-family: inherit;
+      border: 1.5px solid transparent;
+    }
+
+    .q-tile:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .q-tile.tile-amber {
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      border-color: #fcd34d;
+    }
+
+    .q-tile.tile-sky {
+      background: linear-gradient(145deg, #f0f9ff, #e0f2fe);
+      border-color: #7dd3fc;
+    }
+
+    .q-tile.tile-emerald {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border-color: #6ee7b7;
+    }
+
+    .q-tile.tile-violet {
+      background: linear-gradient(145deg, #f5f3ff, #ede9fe);
+      border-color: #c4b5fd;
+    }
+
+    .q-tile.tile-teal {
+      background: linear-gradient(145deg, #f0fdfa, #ccfbf1);
+      border-color: #5eead4;
+    }
+
+    .q-tile.tile-rose {
+      background: linear-gradient(145deg, #fff1f2, #ffe4e6);
+      border-color: #fda4af;
+    }
+
+    .q-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .tile-amber .q-icon-box {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+    }
+
+    .tile-sky .q-icon-box {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    }
+
+    .tile-emerald .q-icon-box {
+      background: linear-gradient(135deg, #10b981, #047857);
+    }
+
+    .tile-violet .q-icon-box {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .tile-teal .q-icon-box {
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+    }
+
+    .tile-rose .q-icon-box {
+      background: linear-gradient(135deg, #f43f5e, #be123c);
+    }
+
+    .q-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2920;
+      line-height: 1.3;
+    }
+
+    .q-desc {
+      font-size: 11.5px;
+      color: #4b6b5e;
+      margin-top: 3px;
+      line-height: 1.35;
+      font-weight: 600;
+    }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-top: 6px;
+    }
+
+    .trend-pill-card {
+      background: linear-gradient(145deg, #f0fdf4, #ecfdf5);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 11px;
+      cursor: pointer;
+    }
+
+    .trend-pill-card:hover {
+      border-color: #10b981;
+      transform: translateY(-2px);
+    }
+
+    .trend-crop {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #064e3b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trend-price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #059669;
+      margin-top: 4px;
+    }
+
+    .trend-sub {
+      font-size: 11px;
+      color: #d97706;
+      font-weight: 800;
+    }
+
+    .trend-yard {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .btn-share-wa {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8.5px 10px;
+      border-radius: 12px;
+      border: 1px solid #6ee7b7;
+      background: #ecfdf5;
+      color: #047857;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-share-wa:hover {
+      background: #d1fae5;
+    }
+
+    .btn-share-sms {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8.5px 12px;
+      border-radius: 12px;
+      border: 1px solid #7dd3fc;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .crop-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .crop-pill-btn {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text-sub);
+    }
+
+    .crop-pill-btn .cp-ico {
+      font-size: 19px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .crop-pill-btn .cp-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .crop-pill-btn .cp-season {
+      font-size: 10px;
+      color: var(--text-sub);
+      margin-top: 1px;
+      font-weight: 600;
+    }
+
+    .crop-pill-btn.active {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+      box-shadow: 0 8px 18px -8px rgba(16, 185, 129, 0.45);
+    }
+
+    .vigha-presets {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .v-preset {
+      flex: 1;
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid #a7f3d0;
+      background: #ecfdf5;
+      color: #047857;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .v-preset:hover {
+      background: #d1fae5;
+    }
+
+    .fert-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .fert-stat-card {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 15px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+
+    .fert-stat-card.highlight {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border-color: #6ee7b7;
+    }
+
+    .fs-lbl {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .fs-kg {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f2920;
+      margin-top: 3px;
+    }
+
+    .fert-stat-card.highlight .fs-kg {
+      color: #047857;
+    }
+
+    .fs-bag {
+      font-size: 10.5px;
+      color: #d97706;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .stage-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 15px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .stage-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #047857;
+      margin-bottom: 8px;
+    }
+
+    .stage-step {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 7px 0;
+      border-bottom: 1px dashed #bbf7d0;
+      font-size: 12px;
+      color: #1e3a2f;
+    }
+
+    .stage-step:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stage-badge {
+      background: #059669;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 7px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .yard-call-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .yard-call-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .yard-call-sub {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .yard-call-num {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #059669;
+      margin-top: 4px;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 20px -8px rgba(234, 88, 12, 0.45);
+      flex-shrink: 0;
+    }
+
+    .full-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(245, 158, 11, 0.14), transparent 40%),
+        #f2fbf6;
+      overflow-y: auto;
+      padding-bottom: 36px;
+    }
+
+    .full-modal.open {
+      display: block;
+      animation: pageSwitchIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fm-inner {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .fm-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      background: linear-gradient(135deg, #047857, #10b981);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -8px rgba(4, 120, 87, 0.45);
+    }
+
+    .fm-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fm-back {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .fm-sync-btn {
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .scheme-item {
+      background: #ffffff;
+      border: 1.5px solid #d1fae5;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 10px 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+    }
+
+    .scheme-item:hover {
+      transform: translateY(-2px);
+      border-color: #10b981;
+    }
+
+    .scheme-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .scheme-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .scheme-sub {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #b45309;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .scheme-cat {
+      display: inline-block;
+      font-size: 10.5px;
+      color: #7c3aed;
+      background: #f5f3ff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .scheme-desc {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin: 7px 0 10px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .scheme-open-link {
+      font-size: 12px;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .detail-hero-box {
+      background: #ffffff;
+      border: 1.5px solid #a7f3d0;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 14px 14px 10px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .detail-art-box {
+      margin: 12px 0 6px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #a7f3d0;
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      padding: 8px;
+    }
+
+    .detail-art-box svg {
+      width: 100%;
+      height: 145px;
+      display: block;
+      border-radius: 11px;
+    }
+
+    .detail-block {
+      background: #ffffff;
+      border: 1px solid #d1fae5;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 10px 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .detail-block-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #047857;
+      margin-bottom: 8px;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #1e3a2f;
+      font-size: 12.5px;
+      line-height: 1.65;
+      font-weight: 600;
+    }
+
+    .detail-list li {
+      margin-bottom: 5px;
+    }
+
+    .detail-site-box {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #6ee7b7;
+      border-radius: 18px;
+      padding: 15px;
+      margin: 12px 14px 18px;
+    }
+
+    .detail-site-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #0f2920;
+      background: #f8fafc;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #10b981;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 6.5px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -8px rgba(5, 150, 105, 0.48);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11.5px 14px;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 14px;
+      background: #f0f9ff;
+      color: #0369a1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #fda4af;
+      border-radius: 12px;
+      background: #fff1f2;
+      color: #be123c;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mandi-item {
+      padding: 14px 0;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .mandi-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .mandi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .crop-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f2920;
+    }
+
+    .badge {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+      line-height: 1.35;
+    }
+
+    .mandi-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .price-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .price-box.modal-box {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border: 1.5px solid #6ee7b7;
+    }
+
+    .price-lbl {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      font-weight: 700;
+    }
+
+    .price-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f2920;
+      margin-top: 2px;
+    }
+
+    .price-box.modal-box .price-val {
+      color: #047857;
+    }
+
+    .price-sub {
+      font-size: 10.5px;
+      color: #d97706;
+      margin-top: 1px;
+      font-weight: 700;
+    }
+
+    .warn-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 12.5px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .khata-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px dashed #cbd5e1;
+      font-size: 13px;
+    }
+
+    .khata-row:last-child {
+      border-bottom: none;
+    }
+
+    .khata-del {
+      border: 1px solid #fda4af;
+      background: #fff1f2;
+      color: #be123c;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* STRICTLY 5 BOTTOM NAV BUTTONS */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 476px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid #a7f3d0;
+      border-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 5px;
+      box-shadow: 0 14px 32px -8px rgba(5, 150, 105, 0.25);
+      z-index: 99;
+    }
+
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      border-radius: 15px;
+      padding: 6px 2px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: #64748b;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.5);
+    }
+
+    .nav-ico {
+      font-size: 16px;
+      line-height: 1.1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- CLEAN ONBOARDING / LOGIN SCREEN -->
+  <div id="farmerLoginModal" class="auth-overlay">
+    <div class="auth-box">
+      <div class="auth-logo-wrap">🌾</div>
+      <h2 class="auth-heading">કૃષિ મિત્ર ગુજરાતમાં આપનું સ્વાગત છે!</h2>
+      <div class="auth-sub">કૃપા કરીને તમારી માહિતી ભરો</div>
+
+      <label class="onb-label" for="regFarmerName">તમારું નામ *</label>
+      <div class="onb-input-box">
+        <span>👤</span>
+        <input type="text" id="regFarmerName" autocomplete="off" placeholder="તમારું પૂરું નામ લખો" oninput="updateLoginReadyState()" />
+      </div>
+
+      <label class="onb-label" for="regFarmerPhone">મોબાઈલ નંબર *</label>
+      <div class="onb-input-box">
+        <span>📱</span>
+        <span class="onb-prefix">+91</span>
+        <input type="tel" id="regFarmerPhone" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="10" placeholder="ફક્ત 10 આંકડા લખો" oninput="onPhoneDigitsInput(this)" />
+      </div>
+
+      <div class="onb-row-2">
+        <div>
+          <label class="onb-label">જિલ્લો *</label>
+          <div class="onb-input-box" id="ddBoxRegDistrict"></div>
+        </div>
+        <div>
+          <label class="onb-label">તાલુકો *</label>
+          <div class="onb-input-box" id="ddBoxRegTaluka"></div>
+        </div>
+      </div>
+
+      <label class="onb-label" for="regFarmerVigha">કુલ જમીન (વીઘા) *</label>
+      <div class="onb-input-box">
+        <span>🌱</span>
+        <input type="number" id="regFarmerVigha" min="0.5" step="0.5" placeholder="કેટલા વીઘા જમીન છે?" oninput="updateLoginReadyState()" />
+      </div>
+
+      <div class="onb-terms-row">
+        <input type="checkbox" id="regTermsCheck" onchange="updateLoginReadyState()" />
+        <label for="regTermsCheck" style="margin:0;font-weight:600;color:#334155;cursor:pointer;">
+          હું <a href="javascript:void(0)" onclick="alert('કૃષિ મિત્ર ગુજરાત એપ ખેડૂતોને બજાર ભાવ, ખાતર ગણતરી, પાક સલાહ અને સબસિડી માહિતી માટે ઉપયોગી છે.')">નિયમો અને શરતો</a> વાંચીને સ્વીકારું છું.
+        </label>
+      </div>
+
+      <button type="button" id="onbSubmitBtn" class="onb-submit-btn" onclick="completeFarmerLogin()">
+        <span>આગળ વધો</span>
+        <span>→</span>
+      </button>
+
+      <div id="loginErrorBox" style="margin-top:12px;"></div>
+      <div class="onb-footer-note">KrushiMitraGujarat • 33 Districts & Talukas</div>
+    </div>
+  </div>
+
+  <!-- BOX-LESS GROWING TREE SCREEN LOADER (3.5 SEC) -->
+  <div id="sproutLoaderOverlay" class="sprout-loader-overlay">
+    <svg class="tree-canvas-svg" viewBox="0 0 220 220">
+      <ellipse cx="110" cy="186" rx="76" ry="16" fill="#92400e" opacity="0.22"/>
+      <ellipse cx="110" cy="183" rx="64" ry="11" fill="#78350f"/>
+
+      <g class="tree-trunk-grow">
+        <path d="M110 183 C108 148, 110 112, 110 72" stroke="#047857" stroke-width="8" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <path class="tree-branch-l" d="M109 124 C92 114, 80 106, 70 98" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path class="tree-branch-r" d="M111 116 C128 106, 140 98, 150 90" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+      <g class="leaf-cluster-1">
+        <path d="M70 98 C46 96, 34 78, 38 64 C54 64, 68 78, 70 98 Z" fill="#10b981"/>
+        <path d="M70 98 C56 82, 58 62, 72 56 C82 68, 80 86, 70 98 Z" fill="#34d399"/>
+      </g>
+
+      <g class="leaf-cluster-2">
+        <path d="M150 90 C174 88, 186 70, 182 56 C166 56, 152 70, 150 90 Z" fill="#10b981"/>
+        <path d="M150 90 C164 74, 162 54, 148 48 C138 60, 140 78, 150 90 Z" fill="#34d399"/>
+      </g>
+
+      <g class="leaf-cluster-top">
+        <path d="M110 74 C86 64, 82 38, 110 24 C138 38, 134 64, 110 74 Z" fill="#059669"/>
+        <path d="M110 68 C94 56, 94 36, 110 28 C126 36, 126 56, 110 68 Z" fill="#34d399"/>
+      </g>
+
+      <g class="blossom-dot">
+        <circle cx="110" cy="24" r="7" fill="#fbbf24"/>
+        <circle cx="66" cy="74" r="5" fill="#fbbf24"/>
+        <circle cx="154" cy="66" r="5" fill="#fbbf24"/>
+      </g>
+    </svg>
+
+    <div class="loader-caption-main">🌱 છોડ ખીલી રહ્યો છે... એપ ખુલી રહી છે</div>
+    <div class="loader-caption-sub">કૃષિ મિત્ર ગુજરાત • સ્માર્ટ ખેતી ડેશબોર્ડ</div>
+    <div class="sprout-progress-track">
+      <div class="sprout-progress-fill" id="sproutProgressFill"></div>
+    </div>
+  </div>
+
+  <!-- FARMER PROFILE MODAL -->
+  <div id="farmerProfileModal" class="full-modal" style="z-index:1500;">
+    <div class="fm-inner">
+      <div class="fm-topbar">
+        <div class="fm-left">
+          <button type="button" class="fm-back" onclick="closeFarmerProfile()">← પાછા</button>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#ffffff;">👨‍🌾 ખેડૂત પ્રોફાઈલ</div>
+            <div style="font-size:10.5px;color:#fef3c7;">તમારી નોંધાયેલ વિગતો</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profileViewBox" class="card" style="margin-top:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#059669,#10b981);color:#ffffff;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;" id="profAvatarLetter">ખ</div>
+          <div>
+            <div id="profNameTitle" style="font-size:17px;font-weight:800;color:#0f2920;">ખેડૂત મિત્ર</div>
+            <div id="profPhoneSub" style="font-size:12.5px;color:#059669;font-weight:700;">📞 -</div>
+          </div>
+        </div>
+
+        <div class="profile-stat-grid">
+          <div class="p-stat">
+            <div class="p-stat-lbl">🌾 કુલ જમીન</div>
+            <div class="p-stat-val" id="profVighaVal">- વીઘા</div>
+          </div>
+          <div class="p-stat">
+            <div class="p-stat-lbl">📍 તાલુકો</div>
+            <div class="p-stat-val" id="profTalukaVal">-</div>
+          </div>
+          <div class="p-stat" style="grid-column:span 2;">
+            <div class="p-stat-lbl">🏙️ જિલ્લો</div>
+            <div class="p-stat-val" id="profDistrictVal">-</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="showProfileEditForm()">✏️ પ્રોફાઈલ વિગતો સુધારો</button>
+        <button type="button" class="btn-reset" onclick="logoutFarmer()">🚪 લોગઆઉટ કરો</button>
+      </div>
+
+      <div id="profileEditBox" class="card" style="display:none;margin-top:14px;">
+        <div style="font-size:15px;font-weight:800;color:#0f2920;margin-bottom:12px;">✏️ પ્રોફાઈલ સુધારો</div>
+
+        <label for="editFarmerName">ખેડૂતનું નામ</label>
+        <input type="text" id="editFarmerName" autocomplete="off" />
+
+        <label>જિલ્લો</label>
+        <div id="ddBoxEditDistrict" style="margin-bottom:12px;"></div>
+
+        <label>તાલુકો</label>
+        <div id="ddBoxEditTaluka" style="margin-bottom:12px;"></div>
+
+        <label for="editFarmerVigha">કુલ જમીન (વીઘા)</label>
+        <input type="number" id="editFarmerVigha" min="0.5" step="0.5" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn-primary" onclick="saveProfileEditsDirectly()">💾 ફેરફાર સેવ કરો</button>
+          <button type="button" class="btn-secondary" onclick="cancelProfileEdit()">રદ કરો</button>
+        </div>
+        <div id="profileEditMsg" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="mainAppShell">
+    <div class="app-topbar">
+      <div>
+        <div class="brand-title">🌱 કૃષિ મિત્ર ગુજરાત</div>
+        <div id="welcomeFarmerLine" class="brand-sub">સ્માર્ટ APMC ભાવ • હવામાન • પાક AI</div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="topbar-icon-btn" title="તાજા ભાવ" onclick="openTab('mandi', document.querySelectorAll('.nav-btn')[2])">🔔</button>
+        <button type="button" class="profile-corner-btn" title="ખેડૂત પ્રોફાઈલ" onclick="openFarmerProfile()" id="topProfileBtn">👤</button>
+      </div>
+    </div>
+
+    <header class="top-hero">
+      <div class="top-row">
+        <div>
+          <div class="hero-card-title">🌤️ આજનું હવામાન અને યાર્ડ</div>
+          <div class="hero-card-sub">તમારા વિસ્તારની તાજી સ્થિતિ</div>
+        </div>
+        <div id="ddBoxHeroCity"></div>
+      </div>
+      <div id="weatherPills" class="weather-pills">
+        <span class="w-pill">🌡️ તાપમાન: લોડ થાય છે...</span>
+      </div>
+    </header>
+
+    <!-- 1. HOME (6 COLORFUL TILES IN 3x2 GRID — EACH OPENS ITS OWN PAGE) -->
+    <section id="screen-home" class="screen active">
+      <div class="sec-head">
+        <h3>ઝડપી સેવાઓ</h3>
+        <span class="sec-tag">6 મુખ્ય ટૂલ્સ</span>
+      </div>
+
+      <div class="quick-grid">
+        <button type="button" class="q-tile tile-amber" onclick="openTab('mandi', document.querySelectorAll('.nav-btn')[2])">
+          <div class="q-icon-box">📊</div>
+          <div class="q-title">બજાર ભાવ</div>
+          <div class="q-desc">APMC તાજા ભાવ ક્વિન્ટલ અને મણમાં</div>
+        </button>
+
+        <button type="button" class="q-tile tile-sky" onclick="openTab('doctor', document.querySelectorAll('.nav-btn')[3])">
+          <div class="q-icon-box">🩺</div>
+          <div class="q-title">AI પાક ડોક્ટર</div>
+          <div class="q-desc">કેમેરાથી ફોટો પાડી રોગ ઓળખ</div>
+        </button>
+
+        <button type="button" class="q-tile tile-emerald" onclick="openTab('crops', document.querySelectorAll('.nav-btn')[1])">
+          <div class="q-icon-box">🌾</div>
+          <div class="q-title">ખાતર ગણતરી</div>
+          <div class="q-desc">વીઘા મુજબ થેલી અને તબક્કાવાર ખાતર</div>
+        </button>
+
+        <button type="button" class="q-tile tile-violet" onclick="openTab('schemes', null)">
+          <div class="q-icon-box">📒</div>
+          <div class="q-title">ખાતાબુક અને સબસિડી</div>
+          <div class="q-desc">ખર્ચ-આવક હિસાબ અને સબસિડી માહિતી</div>
+        </button>
+
+        <button type="button" class="q-tile tile-teal" onclick="openTab('calendar', null)">
+          <div class="q-icon-box">📅</div>
+          <div class="q-title">વાવણી અને પિયત કેલેન્ડર</div>
+          <div class="q-desc">તારીખ મુજબ પિયત અને ખાતર સમયપત્રક</div>
+        </button>
+
+        <button type="button" class="q-tile tile-rose" onclick="openTab('season', null)">
+          <div class="q-icon-box">🌱</div>
+          <div class="q-title">ઋતુ મુજબ પાક પસંદગી ગાઈડ</div>
+          <div class="q-desc">ખરીફ, રવી અને ઉનાળુ પાક માર્ગદર્શન</div>
+        </button>
+      </div>
+
+      <div class="sec-head">
+        <h3>📈 આજના મુખ્ય પાક ભાવ હાઈલાઈટ</h3>
+        <span class="sec-tag" style="cursor:pointer;" onclick="openTab('mandi', document.querySelectorAll('.nav-btn')[2])">બધા ભાવ →</span>
+      </div>
+      <div class="card">
+        <div id="trendingMandiHomeBox" style="font-size:12.5px;color:var(--text-sub);">આજના મુખ્ય ભાવ લોડ થઈ રહ્યા છે...</div>
+      </div>
+
+      <div class="card">
+        <div id="homeYardCallBox" class="yard-call-card"></div>
+      </div>
+    </section>
+
+    <!-- 2. CROPS & FERTILIZER -->
+    <section id="screen-crops" class="screen">
+      <div class="sec-head">
+        <h3>ખાતર અને બિયારણ ગણતરી</h3>
+        <span class="sec-tag">1 વીઘો = 16 ગુંઠા</span>
+      </div>
+      <div class="card">
+        <label>પાક પસંદ કરો</label>
+        <div class="crop-pill-grid" id="cropPillGrid">
+          <button type="button" class="crop-pill-btn active" onclick="selectFertCrop('cotton', this)">
+            <span class="cp-ico">☁️</span>
+            <div class="cp-name">કપાસ</div>
+            <div class="cp-season">ખરીફ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectFertCrop('groundnut', this)">
+            <span class="cp-ico">🥜</span>
+            <div class="cp-name">મગફળી</div>
+            <div class="cp-season">ખરીફ / ઉનાળુ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectFertCrop('wheat', this)">
+            <span class="cp-ico">🌾</span>
+            <div class="cp-name">ઘઉં</div>
+            <div class="cp-season">રવી</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectFertCrop('cumin', this)">
+            <span class="cp-ico">🌿</span>
+            <div class="cp-name">જીરું</div>
+            <div class="cp-season">રવી</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectFertCrop('onion', this)">
+            <span class="cp-ico">🧅</span>
+            <div class="cp-name">ડુંગળી</div>
+            <div class="cp-season">રવી / ખરીફ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectFertCrop('gram', this)">
+            <span class="cp-ico">🫘</span>
+            <div class="cp-name">ચણા</div>
+            <div class="cp-season">રવી</div>
+          </button>
+        </div>
+
+        <label for="vighaInput">જમીનનું માપ (વીઘા)</label>
+        <input type="number" id="vighaInput" value="5" min="0.5" step="0.5" oninput="calcFertilizer()" />
+
+        <div class="vigha-presets">
+          <button type="button" class="v-preset" onclick="setVigha(1)">1 વીઘો</button>
+          <button type="button" class="v-preset" onclick="setVigha(2)">2 વીઘા</button>
+          <button type="button" class="v-preset" onclick="setVigha(5)">5 વીઘા</button>
+          <button type="button" class="v-preset" onclick="setVigha(10)">10 વીઘા</button>
+          <button type="button" class="v-preset" onclick="setVigha(25)">25 વીઘા</button>
+        </div>
+
+        <div id="fertResult"></div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE MANDI BHAV -->
+    <section id="screen-mandi" class="screen">
+      <div class="sec-head">
+        <h3>APMC બજાર ભાવ</h3>
+      </div>
+      <div class="card">
+        <div id="mandiYardCallBox" class="yard-call-card" style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed #cbd5e1;"></div>
+
+        <label for="mandiSearch">બિયારણ અથવા પાક શોધો</label>
+        <input type="text" id="mandiSearch" name="mandi_filter_query" autocomplete="off" autocorrect="off"
+          spellcheck="false" placeholder="દા.ત. તલ, સોયાબીન, રાયડો, કપાસ..." oninput="renderMandiCards()" />
+
+        <div class="chip-row">
+          <button type="button" class="chip active" onclick="setQuickFilter('ALL', this)">બધા</button>
+          <button type="button" class="chip" onclick="setQuickFilter('તલ', this)">તલ</button>
+          <button type="button" class="chip" onclick="setQuickFilter('સોયાબીન', this)">સોયાબીન</button>
+          <button type="button" class="chip" onclick="setQuickFilter('રાયડો', this)">રાયડો</button>
+          <button type="button" class="chip" onclick="setQuickFilter('કપાસ', this)">કપાસ</button>
+          <button type="button" class="chip" onclick="setQuickFilter('મગફળી', this)">મગફળી</button>
+          <button type="button" class="chip" onclick="setQuickFilter('જીરું', this)">જીરું</button>
+        </div>
+
+        <button type="button" class="btn-primary" onclick="checkLiveMandi(true)">🔄 તાજા ભાવ રિફ્રેશ કરો</button>
+      </div>
+
+      <div id="liveMandiBox" class="card">બજાર ભાવ લોડ થઈ રહ્યા છે...</div>
+    </section>
+
+    <!-- 4. AI CROP DOCTOR -->
+    <section id="screen-doctor" class="screen">
+      <div class="sec-head">
+        <h3>AI પાક ડોક્ટર</h3>
+      </div>
+      <div class="card">
+        <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:12px;font-weight:600;">
+          પાક કે પાંદડાનો ફોટો પાડો અથવા ગેલેરીમાંથી પસંદ કરીને રોગ અને ઉપાય જાણો.
+        </div>
+
+        <input type="file" id="cropCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCropPhotoSelect(this)" />
+        <input type="file" id="cropGalleryInput" accept="image/*" style="display:none;" onchange="handleCropPhotoSelect(this)" />
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <button type="button" class="btn-primary" onclick="document.getElementById('cropCameraInput').click()">
+            📷 કેમેરાથી ફોટો પાડો
+          </button>
+          <button type="button" class="btn-secondary" onclick="document.getElementById('cropGalleryInput').click()">
+            🖼️ ગેલેરીમાંથી લો
+          </button>
+        </div>
+
+        <div id="photoPreviewWrap" style="display:none;margin:10px 0 12px;text-align:center;">
+          <img id="photoPreviewImg" src="" alt="પાનનો ફોટો"
+            style="max-width:100%;max-height:220px;border-radius:14px;border:2px solid #6ee7b7;" />
+        </div>
+
+        <button type="button" class="btn-primary" onclick="diagnoseCrop()">🔬 રોગ તપાસો</button>
+        <div id="doctorResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- SEPARATE PAGE: SOWING & IRRIGATION CALENDAR -->
+    <section id="screen-calendar" class="screen">
+      <div class="sec-head">
+        <h3>📅 વાવણી અને પિયત કેલેન્ડર</h3>
+        <span class="sec-tag" style="cursor:pointer;" onclick="openTab('home', document.querySelectorAll('.nav-btn')[0])">← હોમ</span>
+      </div>
+      <div class="card">
+        <label>પાક પસંદ કરો</label>
+        <div class="crop-pill-grid" id="calCropGrid">
+          <button type="button" class="crop-pill-btn active" onclick="selectCalCrop('cotton', this)">
+            <span class="cp-ico">☁️</span>
+            <div class="cp-name">કપાસ</div>
+            <div class="cp-season">~150–170 દિવસ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectCalCrop('groundnut', this)">
+            <span class="cp-ico">🥜</span>
+            <div class="cp-name">મગફળી</div>
+            <div class="cp-season">~105–120 દિવસ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectCalCrop('wheat', this)">
+            <span class="cp-ico">🌾</span>
+            <div class="cp-name">ઘઉં</div>
+            <div class="cp-season">~110–120 દિવસ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectCalCrop('cumin', this)">
+            <span class="cp-ico">🌿</span>
+            <div class="cp-name">જીરું</div>
+            <div class="cp-season">~100–110 દિવસ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectCalCrop('onion', this)">
+            <span class="cp-ico">🧅</span>
+            <div class="cp-name">ડુંગળી</div>
+            <div class="cp-season">~110–130 દિવસ</div>
+          </button>
+          <button type="button" class="crop-pill-btn" onclick="selectCalCrop('gram', this)">
+            <span class="cp-ico">🫘</span>
+            <div class="cp-name">ચણા</div>
+            <div class="cp-season">~95–110 દિવસ</div>
+          </button>
+        </div>
+
+        <label for="sowingDateInput">વાવણી / રોપણીની તારીખ *</label>
+        <input type="date" id="sowingDateInput" onchange="renderIrrigationCalendar()" />
+
+        <div id="calendarResultBox"></div>
+      </div>
+    </section>
+
+    <!-- SEPARATE PAGE: SEASONAL CROP SELECTION GUIDE -->
+    <section id="screen-season" class="screen">
+      <div class="sec-head">
+        <h3>🌱 ઋતુ મુજબ પાક પસંદગી ગાઈડ</h3>
+        <span class="sec-tag" style="cursor:pointer;" onclick="openTab('home', document.querySelectorAll('.nav-btn')[0])">← હોમ</span>
+      </div>
+      <div class="card">
+        <div class="chip-row" id="seasonGuideChips" style="padding-bottom:4px;">
+          <button type="button" class="chip active" onclick="selectSeasonGuide('kharif', this)">🌧️ ખરીફ ઋતુ</button>
+          <button type="button" class="chip" onclick="selectSeasonGuide('rabi', this)">❄️ રવી ઋતુ</button>
+          <button type="button" class="chip" onclick="selectSeasonGuide('summer', this)">☀️ ઉનાળુ ઋતુ</button>
+        </div>
+        <div id="seasonGuideBox"></div>
+      </div>
+    </section>
+
+    <!-- SUBSIDIES & KHATA BOOK (OPENED FROM HOME TILE) -->
+    <section id="screen-schemes" class="screen">
+      <div class="sec-head">
+        <h3>સબસિડી અને ખાતાબુક</h3>
+        <span class="sec-tag" style="cursor:pointer;" onclick="openTab('home', document.querySelectorAll('.nav-btn')[0])">← હોમ</span>
+      </div>
+      <div class="card" style="background:linear-gradient(145deg, #f5f3ff, #ede9fe);border-color:#c4b5fd;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#4c1d95;">🏛️ ખેડૂત સબસિડી યોજનાઓ</div>
+            <div id="subsidyCountLine" style="font-size:12px;color:#5b21b6;margin-top:3px;font-weight:600;">
+              બધી સહાયો, ફોટા, રકમ અને સત્તાવાર પોર્ટલ અંદર જુઓ.
+            </div>
+          </div>
+          <button type="button" class="btn-primary" style="width:auto;padding:10px 14px;font-size:12.5px;white-space:nowrap;background:linear-gradient(135deg,#7c3aed,#6d28d9);" onclick="openSubsidyListPage()">
+            બધી સબસિડી →
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:14.5px;font-weight:800;color:#0f2920;margin-bottom:10px;">ખેતી ખર્ચ અને આવક</div>
+        <input type="text" id="khataNote" autocomplete="off" placeholder="વિગત (દા.ત. બિયારણ, DAP, મજૂરી)" />
+        <input type="number" id="khataAmt" placeholder="રકમ (₹)" />
+        <div id="ddBoxKhataType" style="margin-bottom:12px;"></div>
+        <button type="button" class="btn-primary" onclick="addKhataEntry()">➕ હિસાબમાં ઉમેરો</button>
+        <div id="khataSummary" style="margin-top:12px;font-size:12.5px;font-weight:800;color:#0f2920;">કુલ આવક: ₹0 | કુલ ખર્ચ: ₹0 | ચોખ્ખો નફો/ખોટ: ₹0</div>
+        <div id="khataList" style="margin-top:8px;"></div>
+        <button type="button" id="khataResetBtn" class="btn-reset" style="display:none;" onclick="resetKhataAll()">🧹 બધો હિસાબ સાફ કરો</button>
+      </div>
+    </section>
+
+    <!-- 5. HELPLINE & EMERGENCY DIRECTORY -->
+    <section id="screen-helpline" class="screen">
+      <div class="sec-head">
+        <h3>કૃષિ હેલ્પલાઈન અને ઇમરજન્સી</h3>
+        <span class="sec-tag">ઝડપી કૉલ</span>
+      </div>
+      <div class="card">
+        <label for="helplineSearchInput">હેલ્પલાઈન અથવા સેવા શોધો</label>
+        <input type="text" id="helplineSearchInput" autocomplete="off" placeholder="દા.ત. કિસાન, પશુ, 108, પોલીસ, ફાયર..." oninput="renderHelplineList()" />
+
+        <div class="chip-row" id="helplineCatChips">
+          <button type="button" class="chip active" onclick="setHelplineCat('ALL', this)">બધા</button>
+          <button type="button" class="chip" onclick="setHelplineCat('agri', this)">કૃષિ</button>
+          <button type="button" class="chip" onclick="setHelplineCat('vet', this)">પશુ/આરોગ્ય</button>
+          <button type="button" class="chip" onclick="setHelplineCat('emerg', this)">ઇમરજન્સી</button>
+        </div>
+
+        <div id="helplineCardsBox"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 1. FULL-SCREEN LIVE SUBSIDY LIST PAGE -->
+  <div id="subsidyListModal" class="full-modal">
+    <div class="fm-inner">
+      <div class="fm-topbar">
+        <div class="fm-left">
+          <button type="button" class="fm-back" onclick="closeSubsidyListPage()">← પાછા</button>
+          <div>
+            <div style="font-size:15px;font-weight:800;color:#ffffff;">કૃષિ સબસિડી યોજનાઓ</div>
+            <div id="subsidySyncStatus" style="font-size:10.5px;color:#fef3c7;">Live ડેટા તૈયાર છે</div>
+          </div>
+        </div>
+        <button type="button" class="fm-sync-btn" onclick="syncLiveSubsidies(true)">🔄 Live Sync</button>
+      </div>
+
+      <div style="padding:12px 14px 2px;">
+        <input type="text" id="subsidySearchInput" autocomplete="off" placeholder="સબસિડી શોધો (દા.ત. ટ્રેક્ટર, ટપક, પંપ, ગાય, PM-KISAN)..." oninput="renderSubsidyCards()" style="margin-bottom:8px;" />
+        <div class="chip-row" id="subsidyCatChips" style="padding-bottom:6px;">
+          <button type="button" class="chip active" onclick="setSubsidyCat('ALL', this)">બધી</button>
+          <button type="button" class="chip" onclick="setSubsidyCat('કૃષિ સાધન', this)">કૃષિ સાધન</button>
+          <button type="button" class="chip" onclick="setSubsidyCat('સિંચાઈ', this)">સિંચાઈ</button>
+          <button type="button" class="chip" onclick="setSubsidyCat('બાગાયત', this)">બાગાયત</button>
+          <button type="button" class="chip" onclick="setSubsidyCat('પશુપાલન', this)">પશુપાલન</button>
+          <button type="button" class="chip" onclick="setSubsidyCat('વાર્ષિક સહાય', this)">વાર્ષિક સહાય</button>
+        </div>
+      </div>
+
+      <div id="subsidyCardsContainer"></div>
+    </div>
+  </div>
+
+  <!-- 2. FULL DETAIL PAGE FOR SELECTED SUBSIDY -->
+  <div id="subsidyDetailModal" class="full-modal" style="z-index:1000;">
+    <div class="fm-inner">
+      <div class="fm-topbar">
+        <div class="fm-left">
+          <button type="button" class="fm-back" onclick="closeSubsidyDetailPage()">← લિસ્ટમાં જાઓ</button>
+          <div>
+            <div id="detailTopTitle" style="font-size:14.5px;font-weight:800;color:#ffffff;">સબસિડી વિગત</div>
+            <div style="font-size:10.5px;color:#fef3c7;">ફોટો • રકમ • પાત્રતા • દસ્તાવેજો • પોર્ટલ</div>
+          </div>
+        </div>
+      </div>
+      <div id="subsidyDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- STRICTLY 5 BOTTOM NAV BUTTONS -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" onclick="openTab('home', this)"><span class="nav-ico">🏠</span>હોમ</button>
+    <button type="button" class="nav-btn" onclick="openTab('crops', this)"><span class="nav-ico">🌾</span>ખાતર</button>
+    <button type="button" class="nav-btn" onclick="openTab('mandi', this)"><span class="nav-ico">📊</span>ભાવ</button>
+    <button type="button" class="nav-btn" onclick="openTab('doctor', this)"><span class="nav-ico">🩺</span>ડોક્ટર</button>
+    <button type="button" class="nav-btn" onclick="openTab('helpline', this)"><span class="nav-ico">📞</span>હેલ્પલાઈન</button>
+  </nav>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('button');
+      if (btn) {
+        btn.classList.remove('btn-pop-anim');
+        void btn.offsetWidth;
+        btn.classList.add('btn-pop-anim');
+      }
+
+      const dd = e.target.closest('.custom-dd');
+      if (!dd) {
+        closeAllCustomDropdowns();
+      }
+    });
+
+    const CUSTOM_DD_INSTANCES = {};
+
+    function closeAllCustomDropdowns(exceptId = null) {
+      document.querySelectorAll('.custom-dd-menu.open').forEach(m => {
+        if (m.dataset.ownerId !== exceptId) {
+          m.classList.remove('open');
+        }
+      });
+      document.querySelectorAll('.custom-dd.open').forEach(d => {
+        if (d.dataset.ddId !== exceptId) {
+          d.classList.remove('open');
+        }
+      });
+    }
+
+    function createCustomDropdown({ id, containerId, options, value, compact = false, onChange }) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      CUSTOM_DD_INSTANCES[id] = {
+        options: options.slice(),
+        value: value,
+        onChange: onChange,
+        compact: compact,
+        containerId: containerId
+      };
+
+      const selectedOpt = options.find(o => o.value === value) || options[0] || { label: '-', value: '' };
+      CUSTOM_DD_INSTANCES[id].value = selectedOpt.value;
+
+      container.innerHTML = `
+        <div class="custom-dd ${compact ? 'compact' : ''}" data-dd-id="${escapeHtml(id)}">
+          <button type="button" class="custom-dd-trigger" onclick="toggleCustomDropdown('${escapeHtml(id)}', this)">
+            <span id="ddLabel_${escapeHtml(id)}">${escapeHtml(selectedOpt.label)}</span>
+            <span class="custom-dd-arrow">▼</span>
+          </button>
+        </div>
+      `;
+
+      let menu = document.getElementById('ddMenu_' + id);
+      if (!menu) {
+        menu = document.createElement('div');
+        menu.id = 'ddMenu_' + id;
+        menu.className = 'custom-dd-menu';
+        menu.dataset.ownerId = id;
+        document.body.appendChild(menu);
+      }
+
+      menu.innerHTML = options.map(opt => `
+        <button type="button" class="custom-dd-item ${opt.value === selectedOpt.value ? 'selected' : ''}" onclick="selectCustomDropdownOption('${escapeHtml(id)}', '${escapeHtml(opt.value)}')">
+          <span>${escapeHtml(opt.label)}</span>
+          <span>${opt.value === selectedOpt.value ? '✓' : ''}</span>
+        </button>
+      `).join('');
+    }
+
+    function toggleCustomDropdown(id, triggerBtn) {
+      const inst = CUSTOM_DD_INSTANCES[id];
+      const menu = document.getElementById('ddMenu_' + id);
+      const ddWrap = triggerBtn?.closest('.custom-dd');
+      if (!inst || !menu || !ddWrap) return;
+
+      const isOpen = menu.classList.contains('open');
+      closeAllCustomDropdowns(isOpen ? null : id);
+
+      if (isOpen) {
+        menu.classList.remove('open');
+        ddWrap.classList.remove('open');
+        return;
+      }
+
+      const rect = triggerBtn.getBoundingClientRect();
+      menu.style.top = Math.min(window.innerHeight - 265, rect.bottom + 6) + 'px';
+      menu.style.left = Math.max(10, Math.min(window.innerWidth - 200, rect.left)) + 'px';
+      menu.style.minWidth = Math.max(145, rect.width) + 'px';
+
+      menu.classList.add('open');
+      ddWrap.classList.add('open');
+    }
+
+    function selectCustomDropdownOption(id, newVal) {
+      const inst = CUSTOM_DD_INSTANCES[id];
+      if (!inst) return;
+      inst.value = newVal;
+
+      const opt = inst.options.find(o => o.value === newVal);
+      const lblEl = document.getElementById('ddLabel_' + id);
+      if (lblEl && opt) lblEl.textContent = opt.label;
+
+      const menu = document.getElementById('ddMenu_' + id);
+      if (menu) {
+        menu.querySelectorAll('.custom-dd-item').forEach(btn => {
+          const match = btn.textContent.includes(opt?.label || '');
+          btn.classList.toggle('selected', match);
+        });
+        menu.classList.remove('open');
+      }
+
+      const ddWrap = document.querySelector(`.custom-dd[data-dd-id="${id}"]`);
+      if (ddWrap) ddWrap.classList.remove('open');
+
+      if (typeof inst.onChange === 'function') {
+        inst.onChange(newVal);
+      }
+    }
+
+    function getCustomDropdownValue(id) {
+      return CUSTOM_DD_INSTANCES[id]?.value || '';
+    }
+
+    const GUJARAT_DISTRICTS_TALUKAS = {
+      "અમદાવાદ": ["અમદાવાદ શહેર", "દસક્રોઈ", "ધોળકા", "ધંધુકા", "બાવળા", "દેત્રોજ-રામપુરા", "માંડલ", "સાણંદ", "વિરમગામ"],
+      "અમરેલી": ["અમરેલી", "બાબરા", "બગસરા", "ધારી", "જાફરાબાદ", "ખાંભા", "લાઠી", "લીલીયા", "રાજુલા", "સાવરકુંડલા", "વડિયા"],
+      "આણંદ": ["આણંદ", "આંકલાવ", "બોરસદ", "ખંભાત", "પેટલાદ", "સોજિત્રા", "તારાપુર", "ઉમરેઠ"],
+      "અરવલ્લી": ["મોડાસા", "બાયડ", "ભિલોડા", "ધનસુરા", "માલપુર", "મેઘરજ"],
+      "બનાસકાંઠા": ["પાલનપુર", "અમીરગઢ", "ભાભર", "દાંતા", "દાંતીવાડા", "ડીસા", "દિયોદર", "કાંકરેજ", "લાખણી", "સુઈગામ", "થરાદ", "વાવ", "વડગામ"],
+      "ભરૂચ": ["ભરૂચ", "આમોદ", "અંકલેશ્વર", "હાંસોટ", "જંબુસર", "ઝઘડિયા", "નેત્રંગ", "વાગરા", "વાલિયા"],
+      "ભાવનગર": ["ભાવનગર", "ગારિયાધાર", "ઘોઘા", "જેસર", "મહુવા", "પાલીતાણા", "સિહોર", "તળાજા", "ઉમરાળા", "વલ્લભીપુર"],
+      "બોટાદ": ["બોટાદ", "બરવાળા", "ગઢડા", "રાણપુર"],
+      "છોટા ઉદેપુર": ["છોટા ઉદેપુર", "બોડેલી", "જેતપુર પાવી", "કવાંટ", "નસવાડી", "સંખેડા"],
+      "દાહોદ": ["દાહોદ", "દેવગઢ બારિયા", "ધનપુર", "ફતેપુરા", "ગરબાડા", "લીમખેડા", "સંજેલી", "ઝાલોદ"],
+      "ડાંગ": ["આહવા", "સુબીર", "વઘઈ"],
+      "દેવભૂમિ દ્વારકા": ["ખંભાળિયા", "ભાણવડ", "કલ્યાણપુર", "દ્વારકા"],
+      "ગાંધીનગર": ["ગાંધીનગર", "દહેગામ", "કલોલ", "માણસા"],
+      "ગીર સોમનાથ": ["વેરાવળ", "ગીર ગઢડા", "કોડિનાર", "સુત્રાપાડા", "તાલાળા", "ઉના"],
+      "જામનગર": ["જામનગર", "ધ્રોલ", "જામજોધપુર", "જોડિયા", "કાલાવડ", "લાલપુર"],
+      "જૂનાગઢ": ["જૂનાગઢ શહેર", "જૂનાગઢ ગ્રામ્ય", "ભેંસાણ", "કેશોદ", "માળિયા હાટીના", "માણાવદર", "મેંદરડા", "માંગરોળ", "વંથલી", "વિસાવદર"],
+      "કચ્છ": ["ભુજ", "અબડાસા", "અંજાર", "ભચાઉ", "ગાંધીધામ", "લખપત", "માંડવી", "મુંદ્રા", "નખત્રાણા", "રાપર"],
+      "ખેડા": ["નડિયાદ", "કઠલાલ", "કપડવંજ", "મહેમદાવાદ", "મહુધા", "માતર", "ઠાસરા", "વસો", "ગળતેશ્વર"],
+      "મહીસાગર": ["લુણાવાડા", "બાલાસિનોર", "કડાણા", "ખાનપુર", "સંતરામપુર", "વિરપુર"],
+      "મહેસાણા": ["મહેસાણા", "બેચરાજી", "કડી", "ખેરાલુ", "સતલાસણા", "ઊંઝા", "વડનગર", "વિજાપુર", "વિસનગર", "જોટાણા"],
+      "મોરબી": ["મોરબી", "હળવદ", "માળિયા (મિયાણા)", "ટંકારા", "વાંકાનેર"],
+      "નર્મદા": ["રાજપીપળા", "ડેડિયાપાડા", "ગરુડેશ્વર", "નાંદોદ", "સાગબારા", "તિલકવાડા"],
+      "નવસારી": ["નવસારી", "જલાલપોર", "ચિખલી", "ગણદેવી", "ખેરગામ", "વાંસદા"],
+      "પંચમહાલ": ["ગોધરા", "ઘોઘંબા", "હાલોલ", "જાંબુઘોડા", "કાલોલ", "મોરવા હડફ", "શહેરા"],
+      "પાટણ": ["પાટણ", "ચાણસ્મા", "હારીજ", "રાધનપુર", "સાંતલપુર", "સરસ્વતી", "શંખેશ્વર", "સિદ્ધપુર"],
+      "પોરબંદર": ["પોરબંદર", "કુતિયાણા", "રાણાવાવ"],
+      "રાજકોટ": ["રાજકોટ", "ધોરાજી", "ગોંડલ", "જામકંડોરણા", "જેતપુર", "કોટડા સાંગાણી", "લોધિકા", "પડધરી", "ઉપલેટા", "વિંછિયા", "જસદણ"],
+      "સાબરકાંઠા": ["હિંમતનગર", "ઈડર", "ખેડબ્રહ્મા", "પોશીના", "પ્રાંતિજ", "તલોદ", "વડાલી", "વિજયનગર"],
+      "સુરત": ["સુરત શહેર", "બારડોલી", "ચોર્યાસી", "કામરેજ", "મહુવા", "માંડવી", "માંગરોળ", "ઓલપાડ", "પલસાણા", "ઉમરપાડા"],
+      "સુરેન્દ્રનગર": ["વઢવાણ", "ચોટીલા", "ચૂડા", "દસાડા", "ધ્રાંગધ્રા", "લખતર", "લીંબડી", "મૂળી", "સાયલા", "થાનગઢ"],
+      "તાપી": ["વ્યારા", "ડોલવણ", "કુકરમુંડા", "નિઝર", "સોનગઢ", "ઉચ્છલ", "વાલોડ"],
+      "વડોદરા": ["વડોદરા", "કરજણ", "ડભોઈ", "ડેસર", "પાદરા", "સાવલી", "સિનોર", "વાઘોડિયા"],
+      "વલસાડ": ["વલસાડ", "ધરમપુર", "કપરાડા", "પારડી", "ઉમરગામ", "વાપી"]
+    };
+
+    const HERO_CITY_OPTIONS = [
+      { value: "Surat", label: "સુરત" },
+      { value: "Rajkot", label: "રાજકોટ" },
+      { value: "Junagadh", label: "જૂનાગઢ" },
+      { value: "Ahmedabad", label: "અમદાવાદ" },
+      { value: "Patan", label: "પાટણ" },
+      { value: "Banaskantha", label: "બનાસકાંઠા" }
+    ];
+
+    const SEASONAL_CROP_GUIDE = {
+      kharif: {
+        seasonTitle: "ખરીફ ઋતુ (ચોમાસુ • જૂન – ઓક્ટોબર)",
+        crops: [
+          { name: "☁️ કપાસ (BT)", tag: "મધ્યમ/કાળી જમીન", info: "ચોમાસાની શરૂઆતમાં પૂરતો વરસાદ થયા બાદ વાવણી; નિયમિત નિંદામણ અને ચૂસિયા જીવાત નિયંત્રણ જરૂરી." },
+          { name: "🥜 મગફળી", tag: "ગોરાડુ / રેતાળ જમીન", info: "સારા નિતારવાળી જમીન ઉત્તમ; સૂયા બેસવા અને દાણા ભરાવા સમયે ભેજ જાળવવો." },
+          { name: "🫘 સોયાબીન / મગ / અડદ", tag: "ટૂંકા ગાળાના પાક", info: "ઓછા ખર્ચમાં સારું ઉત્પાદન અને જમીનની ફળદ્રુપતા વધારવામાં મદદરૂપ." }
+        ]
+      },
+      rabi: {
+        seasonTitle: "રવી ઋતુ (શિયાળુ • ઓક્ટોબર – ફેબ્રુઆરી)",
+        crops: [
+          { name: "🌾 ઘઉં", tag: "પિયત સુવિધા જરૂરી", info: "ઠંડી ઋતુમાં સારો વિકાસ; 21 દિવસે તાજમૂળ પિયત અને સમયસર ખાતર હપ્તા આપવા." },
+          { name: "🌿 જીરું", tag: "હળવી / ગોરાડુ જમીન", info: "વધુ પડતું પિયત અને વધુ ભેજ ટાળવા; ચરમી/કાળીયો રોગ સામે સાવચેતી રાખવી." },
+          { name: "🧅 ડુંગળી અને 🫘 ચણા", tag: "મધ્યમ પિયત", info: "રવી ડુંગળીમાં કંદ વિકાસ સમયે નિયમિત પિયત; ચણામાં ઓછા પાણીમાં સારો પાક." }
+        ]
+      },
+      summer: {
+        seasonTitle: "ઉનાળુ ઋતુ (માર્ચ – જૂન)",
+        crops: [
+          { name: "🥜 ઉનાળુ મગફળી", tag: "પિયત / ટપક સિંચાઈ", info: "પૂરતા પાણીની સગવડ હોય ત્યાં ઉનાળુ મગફળી સારું ઉત્પાદન આપે છે." },
+          { name: "🥒 શાકભાજી (દૂધી, ગલકા, ભીંડા, તરબૂચ)", tag: "બજાર માંગ મુજબ", info: "ઝડપી આવક માટે ટપક સિંચાઈ સાથે શાકભાજી પાક અનુકૂળ રહે." },
+          { name: "🌿 ઉનાળુ બાજરી / ઘાસચારો", tag: "પશુચારા માટે", info: "પશુપાલન ધરાવતા ખેડૂતો માટે લીલા ચારાની જરૂરિયાત પૂરી કરવા ઉત્તમ વિકલ્પ." }
+        ]
+      }
+    };
+
+    let SELECTED_SEASON_KEY = 'kharif';
+
+    function selectSeasonGuide(seasonKey, btnEl) {
+      SELECTED_SEASON_KEY = seasonKey;
+      document.querySelectorAll('#seasonGuideChips .chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderSeasonGuide();
+    }
+
+    function renderSeasonGuide() {
+      const box = document.getElementById('seasonGuideBox');
+      if (!box) return;
+      const info = SEASONAL_CROP_GUIDE[SELECTED_SEASON_KEY] || SEASONAL_CROP_GUIDE.kharif;
+
+      box.innerHTML = `
+        <div style="font-size:13px;font-weight:800;color:#047857;margin-bottom:6px;">${escapeHtml(info.seasonTitle)}</div>
+        ${info.crops.map(c => `
+          <div class="season-crop-card">
+            <div class="season-crop-title">
+              <span>${escapeHtml(c.name)}</span>
+              <span class="season-crop-badge">${escapeHtml(c.tag)}</span>
+            </div>
+            <div class="season-crop-meta">${escapeHtml(c.info)}</div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    const HELPLINE_DIRECTORY = [
+      {
+        id: "kisan_call",
+        cat: "agri",
+        catLabel: "કૃષિ હેલ્પલાઈન",
+        title: "🌾 કિસાન કૉલ સેન્ટર (KCC)",
+        sub: "પાક, ખાતર, બિયારણ અને રોગ નિયંત્રણ માર્ગદર્શન",
+        display: "1800-180-1551",
+        tel: "18001801551"
+      },
+      {
+        id: "guj_kisan",
+        cat: "agri",
+        catLabel: "કૃષિ સહાય",
+        title: "🏛️ ગુજરાત ખેડૂત સહાય હેલ્પલાઈન",
+        sub: "કૃષિ યોજના, i-Khedut અને ખેતી માહિતી",
+        display: "1800-233-5500",
+        tel: "18002335500"
+      },
+      {
+        id: "karuna_vet",
+        cat: "vet",
+        catLabel: "પશુ સારવાર",
+        title: "🐄 કરુણા પશુ એમ્બ્યુલન્સ હેલ્પલાઈન",
+        sub: "ઈજાગ્રસ્ત કે બીમાર પશુઓની તાત્કાલિક સારવાર",
+        display: "1962",
+        tel: "1962"
+      },
+      {
+        id: "health_108",
+        cat: "vet",
+        catLabel: "આરોગ્ય / એમ્બ્યુલન્સ",
+        title: "🚑 ઇમરજન્સી એમ્બ્યુલન્સ સેવા",
+        sub: "તાત્કાલિક તબીબી અને અકસ્માત સહાય",
+        display: "108",
+        tel: "108"
+      },
+      {
+        id: "disaster_1077",
+        cat: "emerg",
+        catLabel: "આફત / કંટ્રોલ રૂમ",
+        title: "⛈️ જિલ્લા ડિઝાસ્ટર કંટ્રોલ રૂમ",
+        sub: "ભારે વરસાદ, પૂર કે કુદરતી આફત સમયે સંપર્ક",
+        display: "1077",
+        tel: "1077"
+      },
+      {
+        id: "fire_101",
+        cat: "emerg",
+        catLabel: "ઇમરજન્સી",
+        title: "🚒 ફાયર બ્રિગેડ ઇમરજન્સી",
+        sub: "ખેતર, ઘર કે ગોડાઉનમાં આગ લાગે ત્યારે",
+        display: "101",
+        tel: "101"
+      },
+      {
+        id: "police_112",
+        cat: "emerg",
+        catLabel: "ઇમરજન્સી",
+        title: "🚓 ઇમરજન્સી રિસ્પોન્સ / પોલીસ",
+        sub: "તાત્કાલિક પોલીસ અને કટોકટી મદદ",
+        display: "112",
+        tel: "112"
+      }
+    ];
+
+    let SELECTED_HELPLINE_CAT = 'ALL';
+
+    function setHelplineCat(cat, el) {
+      SELECTED_HELPLINE_CAT = cat;
+      document.querySelectorAll('#helplineCatChips .chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderHelplineList();
+    }
+
+    function renderHelplineList() {
+      const box = document.getElementById('helplineCardsBox');
+      const q = (document.getElementById('helplineSearchInput')?.value || '').trim().toLowerCase();
+      if (!box) return;
+
+      const list = HELPLINE_DIRECTORY.filter(item => {
+        const catOk = SELECTED_HELPLINE_CAT === 'ALL' || item.cat === SELECTED_HELPLINE_CAT;
+        if (!catOk) return false;
+        if (!q) return true;
+        const blob = `${item.title} ${item.sub} ${item.catLabel} ${item.display}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!list.length) {
+        box.innerHTML = '<div class="warn-box">આ શોધ માટે કોઈ હેલ્પલાઈન મળી નથી.</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(item => {
+        const badgeClass = item.cat === 'emerg' ? 'emerg' : (item.cat === 'vet' ? 'vet' : '');
+        return `
+          <div class="helpline-row">
+            <div>
+              <span class="helpline-cat-badge ${badgeClass}">${escapeHtml(item.catLabel)}</span>
+              <div class="helpline-title">${escapeHtml(item.title)}</div>
+              <div class="helpline-sub">${escapeHtml(item.sub)}</div>
+              <div class="helpline-num">📞 ${escapeHtml(item.display)}</div>
+            </div>
+            <a href="tel:${escapeHtml(item.tel)}" class="btn-call">📞 કૉલ કરો</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const CROP_SCHEDULE_DATA = {
+      cotton: {
+        name: "કપાસ (BT)",
+        steps: [
+          { day: 0, kind: "fert", tag: "વાવણી + પાયા ખાતર", task: "ચાસમાં વાવણી સાથે પાયાનું ખાતર અને જમીન ભેજ ચકાસો." },
+          { day: 21, kind: "water", tag: "પિયત / નિંદામણ", task: "પહેલું હળવું પિયત (વરસાદ ખેંચાય તો) અને આંતરખેડ / નિંદામણ કરો." },
+          { day: 38, kind: "fert", tag: "ખાતર હપ્તો 1", task: "પહેલો યુરિયા હપ્તો અને ચૂસિયા જીવાત માટે પાક નિરીક્ષણ કરો." },
+          { day: 62, kind: "fert", tag: "ખાતર + ફૂલ-ઝીંડવા", task: "બીજો ખાતર હપ્તો; ફૂલ અને ઝીંડવા અવસ્થામાં ભેજ જાળવો." },
+          { day: 95, kind: "water", tag: "ઝીંડવા વિકાસ પિયત", task: "ઝીંડવા ભરાવાની અવસ્થામાં જરૂર મુજબ પિયત આપો." }
+        ]
+      },
+      groundnut: {
+        name: "મગફળી",
+        steps: [
+          { day: 0, kind: "fert", tag: "વાવણી + પાયા ખાતર", task: "બિયારણ માવજત સાથે વાવણી અને પાયાનું ખાતર આપો." },
+          { day: 28, kind: "fert", tag: "ચીરોડી / નિંદામણ", task: "જીપ્સમ (ચીરોડી) આપો, નિંદામણ સાફ કરો અને પાળા ચઢાવો." },
+          { day: 45, kind: "water", tag: "સૂયા બેસવા પિયત", task: "સૂયા બેસવાની નાજુક અવસ્થામાં જમીનમાં પૂરતો ભેજ રાખો." },
+          { day: 75, kind: "water", tag: "દાણા ભરાવા પિયત", task: "પોપટા/દાણા ભરાતી વખતે જરૂર મુજબ હળવું પિયત આપો." }
+        ]
+      },
+      wheat: {
+        name: "ઘઉં",
+        steps: [
+          { day: 0, kind: "fert", tag: "વાવણી + પાયા ખાતર", task: "પૂરતા ભેજમાં વાવણી અને પાયાનું DAP/ખાતર આપો." },
+          { day: 21, kind: "water", tag: "તાજમૂળ પિયત (મુખ્ય)", task: "તાજમૂળ અવસ્થાનું સૌથી મહત્વનું પિયત અને પહેલો યુરિયા હપ્તો." },
+          { day: 42, kind: "fert", tag: "ફૂટ પિયત + ખાતર", task: "બીજું પિયત અને બાકીનો યુરિયા હપ્તો આપો." },
+          { day: 65, kind: "water", tag: "ગાભ/બૂંટી પિયત", task: "બૂંટી નીકળતી વખતે પિયત આપો; ગરમીમાં બપોરે પિયત ટાળો." },
+          { day: 88, kind: "water", tag: "દાણા ભરાવા પિયત", task: "દૂધિયા-દાણા ભરાવા સમયે હળવું પિયત આપો." }
+        ]
+      },
+      cumin: {
+        name: "જીરું",
+        steps: [
+          { day: 0, kind: "fert", tag: "વાવણી + પાયા ખાતર", task: "ક્યારા તૈયાર કરીને વાવણી અને પાયાનું ખાતર આપો." },
+          { day: 28, kind: "fert", tag: "પિયત + ખાતર હપ્તો", task: "પ્રથમ પિયત સાથે બાકીનો યુરિયા હપ્તો આપો." },
+          { day: 50, kind: "water", tag: "ફૂલ/દાણા પિયત", task: "જરૂર મુજબ સાવ હળવું પિયત; વધુ ભેજ/પિયત ટાળો." },
+          { day: 72, kind: "water", tag: "છેલ્લું હળવું પિયત", task: "દાણા ભરાવાની અવસ્થામાં જરૂર હોય તો જ હળવું પિયત આપો." }
+        ]
+      },
+      onion: {
+        name: "ડુંગળી",
+        steps: [
+          { day: 0, kind: "fert", tag: "ફેરરોપણી + પાયા", task: "ધરુ ફેરરોપણી અને પાયાનું ખાતર + હળવું પિયત આપો." },
+          { day: 28, kind: "fert", tag: "ખાતર 1 + નિંદામણ", task: "પહેલો યુરિયા હપ્તો અને નિંદામણ નિયંત્રણ કરો." },
+          { day: 48, kind: "fert", tag: "ખાતર 2 + પિયત", task: "બીજો ખાતર હપ્તો અને નિયમિત પિયત જાળવો." },
+          { day: 75, kind: "water", tag: "કંદ ફૂલવા પિયત", task: "કંદ મોટા થવાના સમયે નિયમિત ભેજ જાળવો; લણણી પહેલાં પિયત બંધ કરો." }
+        ]
+      },
+      gram: {
+        name: "ચણા",
+        steps: [
+          { day: 0, kind: "fert", tag: "વાવણી + પાયા ખાતર", task: "સારા ભેજમાં વાવણી અને પાયાનું ખાતર આપો." },
+          { day: 35, kind: "water", tag: "ફૂલ આવતા પહેલાં પિયત", task: "ફૂલ બેસતા પહેલાં હળવું પિયત આપો." },
+          { day: 60, kind: "water", tag: "પોપટા/દાણા પિયત", task: "દાણા ભરાવાની અવસ્થામાં જરૂર મુજબ પિયત આપો." }
+        ]
+      }
+    };
+
+    let SELECTED_CAL_CROP = localStorage.getItem('krushi_cal_crop') || 'cotton';
+
+    function formatGujDateFromBase(baseDateStr, addDays) {
+      const parts = String(baseDateStr || '').split('-');
+      if (parts.length !== 3) return '';
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(d.getTime())) return '';
+      d.setDate(d.getDate() + Number(addDays || 0));
+      const monthsGuj = ['જાન્યુ.', 'ફેબ્રુ.', 'માર્ચ', 'એપ્રિલ', 'મે', 'જૂન', 'જુલાઈ', 'ઓગસ્ટ', 'સપ્ટે.', 'ઓક્ટો.', 'નવે.', 'ડિસે.'];
+      return `${d.getDate()} ${monthsGuj[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function selectCalCrop(cropKey, btnEl) {
+      SELECTED_CAL_CROP = cropKey;
+      localStorage.setItem('krushi_cal_crop', cropKey);
+      document.querySelectorAll('#calCropGrid .crop-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderIrrigationCalendar();
+    }
+
+    function renderIrrigationCalendar() {
+      const box = document.getElementById('calendarResultBox');
+      const dateInp = document.getElementById('sowingDateInput');
+      if (!box || !dateInp) return;
+
+      let dateVal = dateInp.value;
+      if (!dateVal) {
+        dateVal = localStorage.getItem('krushi_sowing_date') || new Date().toISOString().slice(0, 10);
+        dateInp.value = dateVal;
+      } else {
+        localStorage.setItem('krushi_sowing_date', dateVal);
+      }
+
+      const cropInfo = CROP_SCHEDULE_DATA[SELECTED_CAL_CROP] || CROP_SCHEDULE_DATA.cotton;
+      const linesForShare = [];
+
+      const rowsHtml = cropInfo.steps.map(st => {
+        const dtStr = formatGujDateFromBase(dateVal, st.day);
+        const dayLabel = st.day === 0 ? '0 મો દિવસ' : `${st.day} મો દિવસ`;
+        linesForShare.push(`• ${dayLabel} (${dtStr}) — ${st.tag}: ${st.task}`);
+        return `
+          <div class="cal-milestone-row">
+            <div class="cal-day-pill ${st.kind}">${escapeHtml(dayLabel)}</div>
+            <div>
+              <div class="cal-date-str">📅 ${escapeHtml(dtStr)} • <span style="color:#059669;">${escapeHtml(st.tag)}</span></div>
+              <div class="cal-task-desc">${escapeHtml(st.task)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const shareMsg = `📅 વાવણી અને પિયત કેલેન્ડર (${cropInfo.name})\n🌱 વાવણી તારીખ: ${formatGujDateFromBase(dateVal, 0)}\n\n${linesForShare.join('\n')}\n— કૃષિ મિત્ર ગુજરાત`;
+      const shareKey = registerSharePayload(shareMsg);
+
+      box.innerHTML = `
+        <div class="stage-box">
+          <div class="stage-title">🗓️ ${escapeHtml(cropInfo.name)} — પિયત અને ખાતર સમયપત્રક</div>
+          ${rowsHtml}
+        </div>
+        <div class="share-bar">
+          <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 કેલેન્ડર WhatsApp શેર કરો</button>
+          <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+        </div>
+      `;
+    }
+
+    function resolveNearestSupportedCity(districtName) {
+      const d = String(districtName || '');
+      if (['સુરત', 'નવસારી', 'વલસાડ', 'તાપી', 'ડાંગ', 'ભરૂચ', 'નર્મદા'].includes(d)) return 'Surat';
+      if (['રાજકોટ', 'મોરબી', 'જામનગર', 'દેવભૂમિ દ્વારકા', 'સુરેન્દ્રનગર', 'બોટાદ'].includes(d)) return 'Rajkot';
+      if (['જૂનાગઢ', 'ગીર સોમનાથ', 'પોરબંદર', 'અમરેલી', 'ભાવનગર'].includes(d)) return 'Junagadh';
+      if (['અમદાવાદ', 'ગાંધીનગર', 'ખેડા', 'આણંદ', 'વડોદરા', 'પંચમહાલ', 'મહીસાગર', 'છોટા ઉદેપુર', 'દાહોદ'].includes(d)) return 'Ahmedabad';
+      if (['પાટણ', 'મહેસાણા', 'કચ્છ'].includes(d)) return 'Patan';
+      if (['બનાસકાંઠા', 'સાબરકાંઠા', 'અરવલ્લી'].includes(d)) return 'Banaskantha';
+      return 'Surat';
+    }
+
+    const CITY_COORDS = {
+      Surat: { lat: 21.1702, lon: 72.8311 },
+      Rajkot: { lat: 22.3039, lon: 70.8022 },
+      Junagadh: { lat: 21.5222, lon: 70.4579 },
+      Ahmedabad: { lat: 23.0225, lon: 72.5714 },
+      Patan: { lat: 23.8493, lon: 72.1266 },
+      Banaskantha: { lat: 24.2588, lon: 72.1905 }
+    };
+
+    const APMC_CONTACTS = {
+      Surat: { yard: "APMC માર્કેટ યાર્ડ, સુરત", displayPhone: "0261-2336453", tel: "02612336453" },
+      Rajkot: { yard: "સરદાર વલ્લભભાઈ પટેલ માર્કેટ યાર્ડ (બેડી), રાજકોટ", displayPhone: "0281-2790001", tel: "02812790001" },
+      Junagadh: { yard: "APMC માર્કેટ યાર્ડ, જૂનાગઢ", displayPhone: "0285-2660281", tel: "02852660281" },
+      Ahmedabad: { yard: "APMC સરદાર પટેલ માર્કેટ (જમાલપુર), અમદાવાદ", displayPhone: "9898863399", tel: "9898863399" },
+      Patan: { yard: "APMC માર્કેટ યાર્ડ, પાટણ", displayPhone: "02766-222296", tel: "02766222296" },
+      Banaskantha: { yard: "APMC માર્કેટ યાર્ડ (પાલનપુર), બનાસકાંઠા", displayPhone: "02742-255071", tel: "02742255071" }
+    };
+
+    let FARMER_PROFILE = JSON.parse(localStorage.getItem('krushi_farmer_profile') || 'null');
+
+    function getNameInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return '👤';
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function initCustomDropdowns() {
+      const distNames = Object.keys(GUJARAT_DISTRICTS_TALUKAS);
+      const distOpts = distNames.map(d => ({ value: d, label: d }));
+      const firstTalukas = (GUJARAT_DISTRICTS_TALUKAS['સુરત'] || []).map(t => ({ value: t, label: t }));
+
+      createCustomDropdown({
+        id: 'regDistrict',
+        containerId: 'ddBoxRegDistrict',
+        options: distOpts,
+        value: 'સુરત',
+        onChange: function (selectedDist) {
+          const tList = (GUJARAT_DISTRICTS_TALUKAS[selectedDist] || []).map(t => ({ value: t, label: t }));
+          createCustomDropdown({
+            id: 'regTaluka',
+            containerId: 'ddBoxRegTaluka',
+            options: tList,
+            value: tList[0]?.value || '',
+            onChange: updateLoginReadyState
+          });
+          updateLoginReadyState();
+        }
+      });
+
+      createCustomDropdown({
+        id: 'regTaluka',
+        containerId: 'ddBoxRegTaluka',
+        options: firstTalukas,
+        value: firstTalukas[0]?.value || '',
+        onChange: updateLoginReadyState
+      });
+
+      createCustomDropdown({
+        id: 'editDistrict',
+        containerId: 'ddBoxEditDistrict',
+        options: distOpts,
+        value: 'સુરત',
+        onChange: function (selectedDist) {
+          const tList = (GUJARAT_DISTRICTS_TALUKAS[selectedDist] || []).map(t => ({ value: t, label: t }));
+          createCustomDropdown({
+            id: 'editTaluka',
+            containerId: 'ddBoxEditTaluka',
+            options: tList,
+            value: tList[0]?.value || ''
+          });
+        }
+      });
+
+      createCustomDropdown({
+        id: 'editTaluka',
+        containerId: 'ddBoxEditTaluka',
+        options: firstTalukas,
+        value: firstTalukas[0]?.value || ''
+      });
+
+      createCustomDropdown({
+        id: 'heroCity',
+        containerId: 'ddBoxHeroCity',
+        options: HERO_CITY_OPTIONS,
+        value: 'Surat',
+        compact: true,
+        onChange: function () {
+          onCityChange();
+        }
+      });
+
+      createCustomDropdown({
+        id: 'khataType',
+        containerId: 'ddBoxKhataType',
+        options: [
+          { value: 'expense', label: 'ખર્ચ (-)' },
+          { value: 'income', label: 'આવક (+)' }
+        ],
+        value: 'expense'
+      });
+    }
+
+    function onPhoneDigitsInput(inputEl) {
+      if (!inputEl) return;
+      const digitsOnly = inputEl.value.replace(/\D/g, '').slice(0, 10);
+      if (inputEl.value !== digitsOnly) {
+        inputEl.value = digitsOnly;
+      }
+      updateLoginReadyState();
+    }
+
+    function updateLoginReadyState() {
+      const name = (document.getElementById('regFarmerName')?.value || '').trim();
+      const phone = (document.getElementById('regFarmerPhone')?.value || '').replace(/\D/g, '');
+      const dist = getCustomDropdownValue('regDistrict');
+      const tal = getCustomDropdownValue('regTaluka');
+      const vigha = parseFloat(document.getElementById('regFarmerVigha')?.value) || 0;
+      const agreed = !!document.getElementById('regTermsCheck')?.checked;
+      const btn = document.getElementById('onbSubmitBtn');
+      const errBox = document.getElementById('loginErrorBox');
+
+      if (agreed && errBox && errBox.textContent.includes('નિયમો અને શરતો')) {
+        errBox.innerHTML = '';
+      }
+
+      const isReady = name.length >= 2 && phone.length === 10 && dist && tal && vigha > 0 && agreed;
+      if (btn) {
+        btn.classList.toggle('ready', isReady);
+      }
+    }
+
+    function playTreeLoaderThenOpenApp(profileObj) {
+      const loader = document.getElementById('sproutLoaderOverlay');
+      const fill = document.getElementById('sproutProgressFill');
+      const loginModal = document.getElementById('farmerLoginModal');
+      const shell = document.getElementById('mainAppShell');
+
+      if (!loader) {
+        FARMER_PROFILE = profileObj;
+        localStorage.setItem('krushi_farmer_profile', JSON.stringify(FARMER_PROFILE));
+        if (loginModal) loginModal.classList.remove('open');
+        applyFarmerProfileToApp();
+        return;
+      }
+
+      if (fill) {
+        fill.style.animation = 'none';
+        void fill.offsetWidth;
+        fill.style.animation = 'fillBar 3.5s linear forwards';
+      }
+
+      loader.classList.remove('fade-out');
+      loader.classList.add('open');
+
+      setTimeout(() => {
+        FARMER_PROFILE = profileObj;
+        localStorage.setItem('krushi_farmer_profile', JSON.stringify(FARMER_PROFILE));
+        if (loginModal) loginModal.classList.remove('open');
+        applyFarmerProfileToApp();
+
+        loader.classList.add('fade-out');
+        if (shell) {
+          shell.classList.remove('app-launch-anim');
+          void shell.offsetWidth;
+          shell.classList.add('app-launch-anim');
+        }
+
+        setTimeout(() => {
+          loader.classList.remove('open');
+          loader.classList.remove('fade-out');
+        }, 520);
+      }, 3500);
+    }
+
+    function completeFarmerLogin() {
+      const name = (document.getElementById('regFarmerName')?.value || '').trim();
+      const phone = (document.getElementById('regFarmerPhone')?.value || '').replace(/\D/g, '');
+      const district = getCustomDropdownValue('regDistrict');
+      const taluka = getCustomDropdownValue('regTaluka');
+      const vigha = parseFloat(document.getElementById('regFarmerVigha')?.value) || 0;
+      const agreed = !!document.getElementById('regTermsCheck')?.checked;
+      const errBox = document.getElementById('loginErrorBox');
+
+      if (!name) {
+        errBox.innerHTML = '<div class="warn-box">કૃપા કરીને તમારું નામ લખો.</div>';
+        return;
+      }
+      if (phone.length !== 10) {
+        errBox.innerHTML = '<div class="warn-box">કૃપા કરીને ફક્ત 10 આંકડાનો મોબાઈલ નંબર લખો.</div>';
+        return;
+      }
+      if (!district || !taluka) {
+        errBox.innerHTML = '<div class="warn-box">કૃપા કરીને જિલ્લો અને તાલુકો પસંદ કરો.</div>';
+        return;
+      }
+      if (vigha <= 0) {
+        errBox.innerHTML = '<div class="warn-box">કૃપા કરીને જમીનના વીઘા લખો.</div>';
+        return;
+      }
+      if (!agreed) {
+        errBox.innerHTML = '<div class="warn-box">કૃપા કરીને નિયમો અને શરતો સ્વીકારો.</div>';
+        return;
+      }
+
+      errBox.innerHTML = '';
+      const nextProfile = {
+        name,
+        phone,
+        district,
+        taluka,
+        vigha,
+        cityKey: resolveNearestSupportedCity(district)
+      };
+
+      playTreeLoaderThenOpenApp(nextProfile);
+    }
+
+    function initFarmerAuth() {
+      initCustomDropdowns();
+      const loginModal = document.getElementById('farmerLoginModal');
+      if (!FARMER_PROFILE || !FARMER_PROFILE.name) {
+        if (loginModal) loginModal.classList.add('open');
+        updateLoginReadyState();
+        return;
+      }
+      if (loginModal) loginModal.classList.remove('open');
+      applyFarmerProfileToApp();
+    }
+
+    function applyFarmerProfileToApp() {
+      if (!FARMER_PROFILE) return;
+
+      const welcomeLine = document.getElementById('welcomeFarmerLine');
+      const vighaInp = document.getElementById('vighaInput');
+      const topBtn = document.getElementById('topProfileBtn');
+
+      if (welcomeLine) {
+        welcomeLine.textContent = `નમસ્તે, ${FARMER_PROFILE.name} • ${FARMER_PROFILE.taluka}, ${FARMER_PROFILE.district}`;
+      }
+      if (topBtn && FARMER_PROFILE.name) {
+        topBtn.textContent = getNameInitials(FARMER_PROFILE.name);
+      }
+      if (FARMER_PROFILE.cityKey) {
+        selectCustomDropdownOption('heroCity', FARMER_PROFILE.cityKey);
+      }
+      if (vighaInp && FARMER_PROFILE.vigha) {
+        vighaInp.value = FARMER_PROFILE.vigha;
+        calcFertilizer();
+      }
+    }
+
+    function openFarmerProfile() {
+      if (!FARMER_PROFILE) {
+        initFarmerAuth();
+        return;
+      }
+      document.getElementById('profileEditBox').style.display = 'none';
+      document.getElementById('profileViewBox').style.display = 'block';
+      document.getElementById('profileEditMsg').innerHTML = '';
+
+      document.getElementById('profAvatarLetter').textContent = getNameInitials(FARMER_PROFILE.name);
+      document.getElementById('profNameTitle').textContent = FARMER_PROFILE.name;
+      document.getElementById('profPhoneSub').textContent = `📞 +91 ${FARMER_PROFILE.phone}`;
+      document.getElementById('profVighaVal').textContent = `${FARMER_PROFILE.vigha} વીઘા`;
+      document.getElementById('profTalukaVal').textContent = FARMER_PROFILE.taluka || '-';
+      document.getElementById('profDistrictVal').textContent = FARMER_PROFILE.district || '-';
+
+      const modal = document.getElementById('farmerProfileModal');
+      if (modal) {
+        modal.classList.add('open');
+        modal.scrollTop = 0;
+      }
+    }
+
+    function closeFarmerProfile() {
+      const modal = document.getElementById('farmerProfileModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function showProfileEditForm() {
+      if (!FARMER_PROFILE) return;
+      const dist = FARMER_PROFILE.district || 'સુરત';
+      document.getElementById('editFarmerName').value = FARMER_PROFILE.name || '';
+      document.getElementById('editFarmerVigha').value = FARMER_PROFILE.vigha || '';
+      document.getElementById('profileEditMsg').innerHTML = '';
+
+      const distNames = Object.keys(GUJARAT_DISTRICTS_TALUKAS).map(d => ({ value: d, label: d }));
+      createCustomDropdown({
+        id: 'editDistrict',
+        containerId: 'ddBoxEditDistrict',
+        options: distNames,
+        value: dist,
+        onChange: function (newDist) {
+          const tList = (GUJARAT_DISTRICTS_TALUKAS[newDist] || []).map(t => ({ value: t, label: t }));
+          createCustomDropdown({
+            id: 'editTaluka',
+            containerId: 'ddBoxEditTaluka',
+            options: tList,
+            value: tList[0]?.value || ''
+          });
+        }
+      });
+
+      const tList = (GUJARAT_DISTRICTS_TALUKAS[dist] || []).map(t => ({ value: t, label: t }));
+      createCustomDropdown({
+        id: 'editTaluka',
+        containerId: 'ddBoxEditTaluka',
+        options: tList,
+        value: FARMER_PROFILE.taluka || tList[0]?.value || ''
+      });
+
+      document.getElementById('profileViewBox').style.display = 'none';
+      document.getElementById('profileEditBox').style.display = 'block';
+    }
+
+    function cancelProfileEdit() {
+      document.getElementById('profileEditBox').style.display = 'none';
+      document.getElementById('profileViewBox').style.display = 'block';
+    }
+
+    function saveProfileEditsDirectly() {
+      if (!FARMER_PROFILE) return;
+      const name = document.getElementById('editFarmerName').value.trim();
+      const district = getCustomDropdownValue('editDistrict');
+      const taluka = getCustomDropdownValue('editTaluka');
+      const vigha = parseFloat(document.getElementById('editFarmerVigha').value) || 0;
+      const msgBox = document.getElementById('profileEditMsg');
+
+      if (!name || !district || !taluka || vigha <= 0) {
+        msgBox.innerHTML = '<div class="warn-box">નામ, જિલ્લો, તાલુકો અને વીઘા બરાબર ભરો.</div>';
+        return;
+      }
+
+      FARMER_PROFILE = {
+        ...FARMER_PROFILE,
+        name,
+        district,
+        taluka,
+        vigha,
+        cityKey: resolveNearestSupportedCity(district)
+      };
+      localStorage.setItem('krushi_farmer_profile', JSON.stringify(FARMER_PROFILE));
+      applyFarmerProfileToApp();
+      openFarmerProfile();
+    }
+
+    function logoutFarmer() {
+      if (!confirm('શું તમે લોગઆઉટ કરવા માંગો છો?')) return;
+      localStorage.removeItem('krushi_farmer_profile');
+      FARMER_PROFILE = null;
+      closeFarmerProfile();
+
+      document.getElementById('regFarmerName').value = '';
+      document.getElementById('regFarmerPhone').value = '';
+      document.getElementById('regFarmerVigha').value = '';
+      document.getElementById('regTermsCheck').checked = false;
+      initCustomDropdowns();
+      updateLoginReadyState();
+
+      document.getElementById('farmerLoginModal').classList.add('open');
+    }
+
+    const SHARE_TEXT_STORE = {};
+    let SHARE_COUNTER = 0;
+
+    function registerSharePayload(text) {
+      SHARE_COUNTER += 1;
+      const key = 'sh_' + SHARE_COUNTER;
+      SHARE_TEXT_STORE[key] = text;
+      return key;
+    }
+
+    function shareContent(key, mode) {
+      const text = SHARE_TEXT_STORE[key] || '';
+      if (!text) return;
+
+      if (mode === 'sms') {
+        window.location.href = 'sms:?body=' + encodeURIComponent(text);
+        return;
+      }
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'કૃષિ મિત્ર ગુજરાત',
+          text: text
+        }).catch(() => {});
+        return;
+      }
+
+      window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }
+
+    function getSubsidyIllustrationSvg(id) {
+      const commonBg = `
+        <defs>
+          <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d1fae5"/>
+            <stop offset="100%" stop-color="#fef3c7"/>
+          </linearGradient>
+          <linearGradient id="gEm" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="145" rx="12" fill="url(#gBg)"/>
+        <circle cx="365" cy="24" r="46" fill="rgba(245,158,11,0.22)"/>
+        <line x1="25" y1="118" x2="395" y2="118" stroke="#059669" stroke-width="2.5" stroke-opacity="0.35"/>
+      `;
+
+      if (id === "tractor") {
+        return `<svg viewBox="0 0 420 145">${commonBg}
+          <rect x="155" y="54" width="76" height="40" rx="8" fill="url(#gEm)"/>
+          <rect x="195" y="34" width="36" height="24" rx="5" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+          <circle cx="152" cy="100" r="18" fill="#0f2920" stroke="#10b981" stroke-width="4"/>
+          <circle cx="236" cy="96" r="22" fill="#0f2920" stroke="#f59e0b" stroke-width="4"/>
+        </svg>`;
+      }
+      if (id === "drip_sprinkler") {
+        return `<svg viewBox="0 0 420 145">${commonBg}
+          <line x1="60" y1="92" x2="360" y2="92" stroke="#047857" stroke-width="5" stroke-linecap="round"/>
+          <path d="M120 92 L120 68 M210 92 L210 68 M300 92 L300 68" stroke="#059669" stroke-width="3"/>
+          <circle cx="120" cy="54" r="4.5" fill="#0284c7"/><circle cx="108" cy="60" r="3.5" fill="#0284c7"/><circle cx="132" cy="60" r="3.5" fill="#0284c7"/>
+          <circle cx="210" cy="54" r="4.5" fill="#0284c7"/><circle cx="198" cy="60" r="3.5" fill="#0284c7"/><circle cx="222" cy="60" r="3.5" fill="#0284c7"/>
+          <circle cx="300" cy="54" r="4.5" fill="#0284c7"/><circle cx="288" cy="60" r="3.5" fill="#0284c7"/><circle cx="312" cy="60" r="3.5" fill="#0284c7"/>
+        </svg>`;
+      }
+      if (id === "smartphone") {
+        return `<svg viewBox="0 0 420 145">${commonBg}
+          <rect x="172" y="22" width="76" height="102" rx="14" fill="#0f2920" stroke="#059669" stroke-width="3.5"/>
+          <rect x="180" y="34" width="60" height="72" rx="6" fill="#ecfdf5"/>
+          <path d="M192 76 L205 62 L216 70 L230 50" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="210" cy="114" r="4" fill="#34d399"/>
+        </svg>`;
+      }
+      if (id === "godown") {
+        return `<svg viewBox="0 0 420 145">${commonBg}
+          <polygon points="120,66 210,28 300,66" fill="#ea580c"/>
+          <rect x="135" y="66" width="150" height="52" rx="4" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+          <rect x="160" y="82" width="42" height="36" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="218" y="82" width="42" height="36" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+        </svg>`;
+      }
+      if (id === "wire_fencing") {
+        return `<svg viewBox="0 0 420 145">${commonBg}
+          <rect x="95" y="42" width="8" height="76" rx="3" fill="#d97706"/>
+          <rect x="206" y="42" width="8" height="76" rx="3" fill="#d97706"/>
+          <rect x="317" y="42" width="8" height="76" rx="3" fill="#d97706"/>
+          <line x1="95" y1="56" x2="325" y2="56" stroke="#047857" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <line x1="95" y1="78" x2="325" y2="78" stroke="#047857" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <line x1="95" y1="100" x2="325" y2="100" stroke="#047857" stroke-width="2.5" stroke-dasharray="7 5"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 420 145">${commonBg}
+        <circle cx="210" cy="68" r="34" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+        <path d="M210 92 C210 66, 192 52, 184 52 C184 68, 194 78, 210 78 Z" fill="#059669"/>
+        <path d="M210 86 C210 60, 228 48, 236 48 C236 64, 226 74, 210 74 Z" fill="#f59e0b"/>
+      </svg>`;
+    }
+
+    const DEFAULT_SUBSIDIES = [
+      {
+        id: "tractor",
+        category: "કૃષિ સાધન",
+        title: "🚜 ટ્રેક્ટર સહાય યોજના",
+        tag: "₹45,000 – ₹60,000 સહાય",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "20 થી 40 PTO HP સુધીના ટ્રેક્ટર ખરીદી પર ખેડૂત ખાતેદારોને સીધી બેંક ખાતામાં સબસિડી.",
+        benefits: [
+          "SC/ST ખેડૂતો માટે સામાન્ય રીતે ₹60,000 સુધી અથવા નિયત ટકાવારી મુજબ સહાય.",
+          "અન્ય/સામાન્ય વર્ગના ખેડૂતો માટે ₹45,000 – ₹50,000 સુધી (ઠરાવ મુજબ) સહાય.",
+          "મંજૂરી બાદ DBT દ્વારા સીધા બેંક ખાતામાં જમા."
+        ],
+        eligibility: [
+          "ગુજરાતના ખાતેદાર ખેડૂત (7/12 અને 8-અ માં નામ) હોવા જોઈએ.",
+          "નિયત સમયગાળામાં અગાઉ ટ્રેક્ટર સહાય લીધેલી ન હોવી જોઈએ."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ અને રેશન કાર્ડ", "બેંક પાસબુક", "જાતિનો દાખલો (લાગુ પડતું હોય તો)", "ખરીદીનું બિલ અને RC/વીમો"],
+        notes: "મંજૂરી હુકમ મળ્યા પછી જ ખરીદી અને બિલ અપલોડ કરવા."
+      },
+      {
+        id: "drip_sprinkler",
+        category: "સિંચાઈ",
+        title: "💧 ટપક અને ફુવારા સિંચાઈ (GGRC)",
+        tag: "70% થી 85% સબસિડી",
+        portalName: "GGRC & i-Khedut Portal",
+        portalUrl: "https://ggrc.co.in/",
+        summary: "પાણીની બચત અને વધુ ઉત્પાદન માટે Drip તથા Sprinkler સિસ્ટમ પર મોટી સબસિડી.",
+        benefits: [
+          "ખેડૂત વર્ગ અને પાક/પ્રોજેક્ટ મુજબ 70% થી 85% સુધી સહાય.",
+          "પાણી અને ખાતરનો બગાડ ઘટે છે, ઉત્પાદનમાં વધારો થાય છે."
+        ],
+        eligibility: [
+          "નામ પર ખેતીની જમીન (7/12, 8-અ) અને સિંચાઈનો સ્ત્રોત હોવો જરૂરી.",
+          "રજીસ્ટર્ડ કંપની/ડીલર મારફતે ઇન્સ્ટોલેશન."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ અને બેંક પાસબુક", "પાણીના સ્ત્રોતની વિગત", "ક્વોટેશન / પ્રોજેક્ટ પ્લાન"],
+        notes: "સર્વે અને મંજૂરી બાદ જ સિસ્ટમ બેસાડવી."
+      },
+      {
+        id: "smartphone",
+        category: "કૃષિ સાધન",
+        title: "📱 ખેડૂત સ્માર્ટફોન સહાય યોજના",
+        tag: "40% અથવા ₹6,000 સુધી",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "હવામાન, બજાર ભાવ અને કૃષિ માહિતી માટે સ્માર્ટફોન ખરીદી પર સહાય.",
+        benefits: [
+          "સ્માર્ટફોનની કિંમતના 40% અથવા મહત્તમ ₹6,000 (જે ઓછું હોય તે) સુધી સહાય."
+        ],
+        eligibility: [
+          "ગુજરાતના ખાતેદાર ખેડૂત હોવા જોઈએ.",
+          "અગાઉ આ યોજનાનો લાભ લીધેલો ન હોવો જોઈએ."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "GST બિલ અને IMEI વિગત"],
+        notes: "મંજૂરી પછી નિયત સમયમર્યાદામાં ખરીદીનું બિલ રજૂ કરવું."
+      },
+      {
+        id: "godown",
+        category: "કૃષિ સાધન",
+        title: "🏠 ખેતરમાં પાક સંગ્રહ સ્ટ્રક્ચર (ગોડાઉન)",
+        tag: "₹75,000 થી ₹1,00,000 સુધી",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "પાકને વરસાદ, ભેજ અને જીવાતથી બચાવી સારા ભાવ મળે ત્યાં સુધી સંગ્રહ કરવા ગોડાઉન સહાય.",
+        benefits: [
+          "નક્કી કરેલ માપ અને ધોરણ મુજબ ગોડાઉન બાંધકામ પર ₹75,000 થી ₹1,00,000 સુધી સહાય."
+        ],
+        eligibility: [
+          "ખાતેદાર ખેડૂત પાસે માન્ય 7/12, 8-અ હોવા જોઈએ."
+        ],
+        docs: ["7/12, 8-અ અને 6 નંબર", "આધાર કાર્ડ અને બેંક પાસબુક", "બાંધકામ પૂર્ણ થયાના ફોટો અને બિલ"],
+        notes: "બાંધકામ નિયમો મુજબ પૂર્ણ કર્યા બાદ ચકાસણી થાય છે."
+      },
+      {
+        id: "wire_fencing",
+        category: "સિંચાઈ",
+        title: "🚧 કાંટાળી તારની વાડ (તાર ફેન્સિંગ)",
+        tag: "50% થી 60% અથવા નિયત મર્યાદા",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "રોઝ, ભૂંડ અને જંગલી પ્રાણીઓથી પાક બચાવવા ખેતર ફરતે તાર ફેન્સિંગ સહાય.",
+        benefits: [
+          "રાત્રિના સમયે પાક રક્ષણ અને ઉત્પાદન સુરક્ષા."
+        ],
+        eligibility: [
+          "ગુજરાતના ખેડૂત ખાતેદાર (વ્યક્તિગત અથવા ક્લસ્ટર/સમૂહ ધોરણે ઠરાવ મુજબ)."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ અને બેંક પાસબુક", "સંયુક્ત ખાતેદાર હોય તો સંમતિપત્ર"],
+        notes: "યોજનાના વર્તમાન ઠરાવ અને ક્લસ્ટર નિયમો મુજબ લાભ મળે છે."
+      },
+      {
+        id: "rotavator_plough",
+        category: "કૃષિ સાધન",
+        title: "⚙️ રોટાવેટર, હળ અને વાવણી સાધન સહાય",
+        tag: "₹25,000 થી ₹50,000 સુધી",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "જમીન તૈયાર કરવા અને વાવણીના આધુનિક સાધનો (રોટાવેટર, પ્લાઉ, સીડ ડ્રિલ) ખરીદી પર સહાય.",
+        benefits: [
+          "ખેતી ખર્ચ અને સમયમાં બચત; જમીનની ફળદ્રુપતા જાળવવામાં મદદ."
+        ],
+        eligibility: [
+          "7/12 અને 8-અ ધરાવતા ખેડૂત ખાતેદાર."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "સાધન ખરીદીનું બિલ"],
+        notes: "મંજૂરી પછી માન્ય ડીલર પાસેથી સાધન ખરીદવું."
+      },
+      {
+        id: "sprayer_pump",
+        category: "કૃષિ સાધન",
+        title: "💦 સ્પ્રે પંપ / પાવર સ્પ્રેયર / છંટકાવ પંપ",
+        tag: "₹3,000 થી ₹15,000 સુધી",
+        portalName: "i-Khedut Portal (ગુજરાત સરકાર)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "દવા અને પોષક તત્વોના ઝડપી અને સમાન છંટકાવ માટે બેટરી/પાવર સ્પ્રેયર સહાય.",
+        benefits: [
+          "મજૂરી ખર્ચમાં ઘટાડો અને પાક પર દવાનો એકસરખો છંટકાવ."
+        ],
+        eligibility: [
+          "ખેડૂત ખાતેદાર (7/12, 8-અ)."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "પંપ ખરીદીનું બિલ"],
+        notes: "નિયત કેટેગરી અને મર્યાદા મુજબ સહાય ગણાય છે."
+      },
+      {
+        id: "chaff_cutter",
+        category: "પશુપાલન",
+        title: "🐄 કટર / ચારા કાપવાનું મશીન સહાય",
+        tag: "₹10,000 થી ₹25,000 સુધી",
+        portalName: "i-Khedut Portal (પશુપાલન વિભાગ)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "પશુઓ માટે લીલો/સૂકો ચારો કાપીને બગાડ અટકાવવા ચારા કટર મશીન પર સહાય.",
+        benefits: [
+          "પશુચારાનો બગાડ અટકે છે અને પશુઓનું આરોગ્ય તથા દૂધ ઉત્પાદન સુધરે છે."
+        ],
+        eligibility: [
+          "ખેડૂત / પશુપાલક (7/12, 8-અ અથવા પશુપાલન નોંધણી)."
+        ],
+        docs: ["7/12, 8-અ / પશુ નોંધણી", "આધાર કાર્ડ", "બેંક પાસબુક", "મશીન બિલ"],
+        notes: "મંજૂરી મળ્યા બાદ ખરીદી કરવી."
+      },
+      {
+        id: "milking_shed",
+        category: "પશુપાલન",
+        title: "🏡 પશુ શેડ / દૂધાળા પશુ તબેલા સહાય",
+        tag: "₹30,000 થી ₹75,000 સુધી",
+        portalName: "i-Khedut Portal (પશુપાલન વિભાગ)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "ગરમી, વરસાદ અને ઠંડીથી પશુઓને રક્ષણ આપવા પાકા શેડ/તબેલા બાંધકામ માટે સહાય.",
+        benefits: [
+          "પશુઓને આરામદાયક વાતાવરણ અને દૂધ ઉત્પાદનમાં સાતત્ય."
+        ],
+        eligibility: [
+          "પશુપાલક / ખેડૂત ખાતેદાર."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "શેડ બાંધકામ વિગત"],
+        notes: "નિયત ધોરણ મુજબ બાંધકામ પૂર્ણ થયા બાદ સહાય મળે છે."
+      },
+      {
+        id: "horticulture_orchard",
+        category: "બાગાયત",
+        title: "🌳 બાગાયતી પાક / ફળઝાડ વાવેતર સહાય",
+        tag: "₹15,000 થી ₹50,000+ / હેક્ટર",
+        portalName: "i-Khedut Portal (બાગાયત વિભાગ)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "આંબા, જામફળ, દાડમ, લીંબુ, કેળ, પપૈયા જેવા બાગાયતી પાકોના વાવેતર અને નિભાવ માટે સહાય.",
+        benefits: [
+          "કલમ/રોપા અને પ્રારંભિક નિભાવ માટે તબક્કાવાર આર્થિક સહાય."
+        ],
+        eligibility: [
+          "7/12 અને 8-અ ધરાવતા ખેડૂત ખાતેદાર."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "માન્ય નર્સરીના રોપાનું બિલ"],
+        notes: "રોપા માન્ય નર્સરીમાંથી જ લેવા હિતાવહ છે."
+      },
+      {
+        id: "greenhouse_nethouse",
+        category: "બાગાયત",
+        title: "🌿 ગ્રીનહાઉસ અને નેટહાઉસ સહાય",
+        tag: "50% થી 65% સુધી સબસિડી",
+        portalName: "i-Khedut Portal (બાગાયત વિભાગ)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "મોસમ બહાર અને ઉચ્ચ ગુણવત્તાના શાકભાજી/ફૂલ/પાક ઉગાડવા નેટહાઉસ/ગ્રીનહાઉસ સહાય.",
+        benefits: [
+          "પ્રતિકૂળ હવામાન સામે રક્ષણ અને બજારમાં સારો ભાવ."
+        ],
+        eligibility: [
+          "ખેતીની જમીન અને સિંચાઈ સુવિધા ધરાવતા ખેડૂત."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ", "બેંક પાસબુક", "પ્રોજેક્ટ અંદાજ"],
+        notes: "બાગાયત વિભાગના નિયમો અને લક્ષ્યાંક મુજબ સહાય મળે છે."
+      },
+      {
+        id: "pm_kisan",
+        category: "વાર્ષિક સહાય",
+        title: "🇮🇳 PM-KISAN સન્માન નિધિ યોજના",
+        tag: "₹6,000 / વર્ષ (3 હપ્તામાં)",
+        portalName: "PM-KISAN Official Portal",
+        portalUrl: "https://pmkisan.gov.in/",
+        summary: "પાત્ર ખેડૂત પરિવારોને દર 4 મહિને ₹2,000 મુજબ વર્ષે ₹6,000 સીધા બેંક ખાતામાં.",
+        benefits: [
+          "વર્ષમાં 3 હપ્તામાં (₹2,000 × 3) સીધી બેંક ખાતામાં સહાય."
+        ],
+        eligibility: [
+          "પાત્રતા ધરાવતા ખેડૂત પરિવાર (e-KYC અને NPCI બેંક લિંક ફરજિયાત)."
+        ],
+        docs: ["આધાર કાર્ડ", "7/12 / 8-અ વિગત", "NPCI / DBT સક્રિય બેંક ખાતું", "મોબાઈલ નંબર"],
+        notes: "e-KYC અને જમીન/બેંક સીડિંગ પૂર્ણ હોવું જરૂરી છે."
+      },
+      {
+        id: "natural_farming",
+        category: "વાર્ષિક સહાય",
+        title: "🍃 પ્રાકૃતિક ખેતી અને ગાય આધારિત સહાય",
+        tag: "નિભાવ સહાય (ઠરાવ મુજબ)",
+        portalName: "i-Khedut Portal (પ્રાકૃતિક ખેતી)",
+        portalUrl: "https://ikhedut.gujarat.gov.in/",
+        summary: "દેશી ગાય આધારિત પ્રાકૃતિક ખેતી અપનાવતા ખેડૂતોને નિભાવ/સાધન સહાય.",
+        benefits: [
+          "જીવામૃત/ઘનજીવામૃત અને પ્રાકૃતિક ખેતીના સાધનો/નિભાવ માટે સહાય."
+        ],
+        eligibility: [
+          "દેશી ગાય અને ખેતીની જમીન ધરાવતા ખેડૂત."
+        ],
+        docs: ["7/12 અને 8-અ", "આધાર કાર્ડ અને બેંક પાસબુક", "પશુ/ગાયની વિગત"],
+        notes: "નવી સરકારી જાહેરાત અને ઠરાવ મુજબ સહાય રકમ અપડેટ થાય છે."
+      }
+    ];
+
+    let SUBSIDY_LIST = JSON.parse(localStorage.getItem('krushi_subsidies_cache') || 'null') || DEFAULT_SUBSIDIES;
+    let SELECTED_SUBSIDY_CAT = 'ALL';
+
+    const CROP_FERT_DATA = {
+      cotton: {
+        name: "કપાસ (BT)", dap: 14, urea: 18, mop: 6,
+        seedPerVigha: "350 થી 450 ગ્રામ",
+        basalNote: "પૂરેપૂરું DAP + MOP + 25% યુરિયા વાવણી સમયે ચાસમાં આપો.",
+        topNote1: "35–40 દિવસે 35% યુરિયા (પિયત/વરસાદ પછી).",
+        topNote2: "60–65 દિવસે (ફૂલ-ઝીંડવા સમયે) બાકી 40% યુરિયા આપો.",
+        tip: "ઝીંડવા ખરતા અટકાવવા 1% પોટાશ અથવા 13:0:45 નો છંટકાવ ફાયદાકારક રહે છે."
+      },
+      groundnut: {
+        name: "મગફળી", dap: 12, urea: 6, mop: 8,
+        seedPerVigha: "16 થી 20 કિલો (દાણા)",
+        basalNote: "પૂરેપૂરું DAP + યુરિયા + MOP વાવણી સમયે ચાસમાં આપો.",
+        topNote1: "વાવણી પછી 25–30 દિવસે જીપ્સમ (ચીરોડી) 40 કિલો/વીઘા આપવાથી દાણા સારા ભરાય છે.",
+        topNote2: "મગફળીમાં પાછળથી યુરિયા આપવાની જરૂર હોતી નથી.",
+        tip: "બિયારણને વાવતા પહેલાં ફૂગનાશક અને રાઈઝોબિયમ કલ્ચરનો પટ જરૂર આપો."
+      },
+      wheat: {
+        name: "ઘઉં", dap: 15, urea: 20, mop: 6,
+        seedPerVigha: "20 થી 22 કિલો",
+        basalNote: "પૂરેપૂરું DAP + MOP + 50% યુરિયા વાવણી સમયે આપો.",
+        topNote1: "વાવણી પછી 20–25 દિવસે (તાજમૂળ અવસ્થા — 1લા/2જા પિયતે) 25% યુરિયા.",
+        topNote2: "40–45 દિવસે (ફૂટ અવસ્થા) બાકી 25% યુરિયા આપો.",
+        tip: "તાજમૂળ અવસ્થા (21 દિવસ) નું પિયત ઘઉંના ઉત્પાદન માટે સૌથી મહત્વનું છે."
+      },
+      cumin: {
+        name: "જીરું", dap: 10, urea: 12, mop: 0,
+        seedPerVigha: "2.2 થી 2.5 કિલો",
+        basalNote: "પૂરેપૂરું DAP + 50% યુરિયા વાવણી સમયે આપો.",
+        topNote1: "વાવણી પછી 25–30 દિવસે પિયત સાથે બાકી 50% યુરિયા આપો.",
+        topNote2: "45 દિવસ પછી યુરિયા ન આપો, નહીંતર ચરમી/કાળીયો રોગ વધવાની શક્યતા રહે છે.",
+        tip: "જીરુંમાં વધુ પડતું પિયત અને વધુ નાઈટ્રોજન ટાળવું."
+      },
+      onion: {
+        name: "ડુંગળી", dap: 16, urea: 18, mop: 10,
+        seedPerVigha: "1.2 થી 1.5 કિલો (ધરુ માટે)",
+        basalNote: "પૂરેપૂરું DAP + MOP + 35% યુરિયા ફેરરોપણી સમયે આપો.",
+        topNote1: "ફેરરોપણી પછી 25–30 દિવસે 35% યુરિયા.",
+        topNote2: "45–50 દિવસે બાકી 30% યુરિયા આપો.",
+        tip: "કંદનું કદ અને ટકાઉપણું વધારવા સલ્ફર (ગંધક) 5 કિલો/વીઘા પાયામાં આપો."
+      },
+      gram: {
+        name: "ચણા", dap: 12, urea: 5, mop: 0,
+        seedPerVigha: "10 થી 12 કિલો",
+        basalNote: "પૂરેપૂરું DAP અને યુરિયા વાવણી સમયે ચાસમાં આપો.",
+        topNote1: "ફૂલ આવતા પહેલાં (35–40 દિવસે) જરૂર મુજબ હળવું પિયત આપો.",
+        topNote2: "દાણા ભરાતી વખતે 2% DAP ના દ્રાવણનો છંટકાવ સારું ઉત્પાદન આપે છે.",
+        tip: "લીલી ઈયળના નિયંત્રણ માટે ખેતરમાં પક્ષી બેસવાના ટેકા (T-Perches) મૂકો."
+      }
+    };
+
+    let SELECTED_FERT_CROP = 'cotton';
+
+    const GUJ_MAP = {
+      "mustard": "રાયડો / સરસવ", "soyabean": "સોયાબીન", "soybean": "સોયાબીન",
+      "sesamum": "તલ", "sesamum(sesame,gingelly,til)": "તલ", "sesame": "તલ",
+      "cotton": "કપાસ", "groundnut": "મગફળી", "cumin": "જીરું", "wheat": "ઘઉં",
+      "gram": "ચણા", "gram raw(chholia)": "લીલા ચણા (છોલિયા)", "onion": "ડુંગળી",
+      "onion green": "લીલી ડુંગળી", "potato": "બટાટા", "garlic": "લસણ",
+      "drumstick": "સરગવો", "mint(pudina)": "ફુદીનો", "other": "અન્ય જાત",
+      "local": "લોકલ / સ્થાનિક", "yellow": "પીળી", "white": "સફેદ",
+      "faq": "સામાન્ય સારી ગુણવત્તા", "medium": "મધ્યમ", "grade range-3": "ગ્રેડ-૩",
+      "apmc": "માર્કેટ યાર્ડ", "veg. market": "શાકભાજી માર્કેટ", "veg market": "શાકભાજી માર્કેટ",
+      "veg yard": "શાકભાજી યાર્ડ", "ahmedabad": "અમદાવાદ", "amreli": "અમરેલી",
+      "banaskantha": "બનાસકાંઠા", "banaskanth": "બનાસકાંઠા", "bharuch": "ભરૂચ",
+      "dahod": "દાહોદ", "gir somnath": "ગીર સોમનાથ", "jamnagar": "જામનગર",
+      "junagadh": "જૂનાગઢ", "kheda": "ખેડા", "patan": "પાટણ", "porbandar": "પોરબંદર",
+      "rajkot": "રાજકોટ", "sabarkantha": "સાબરકાંઠા", "surat": "સુરત",
+      "surendranagar": "સુરેન્દ્રનગર", "siddhpur": "સિદ્ધપુર", "bagasara": "બગસરા",
+      "himatnagar": "હિંમતનગર", "visavadar": "વિસાવદર", "jam jodhpur": "જામજોધપુર",
+      "deesa": "ડીસા", "nadiad": "નડિયાદ", "ankleshwar": "અંકલેશ્વર", "vadhvan": "વઢવાણ"
+    };
+
+    let MANDI_RECORDS = [];
+    let KHATA_ITEMS = JSON.parse(localStorage.getItem('krushi_khata') || '[]');
+    let SELECTED_CROP_FILE = null;
+
+    async function syncLiveSubsidies(showToast = false) {
+      const statusEl = document.getElementById('subsidySyncStatus');
+      const countLine = document.getElementById('subsidyCountLine');
+      if (statusEl && showToast) statusEl.textContent = 'Live અપડેટ ચેક થઈ રહ્યું છે...';
+
+      try {
+        const res = await fetch('./api/subsidies-proxy.php?t=' + Date.now());
+        const data = await res.json();
+        if (data && Array.isArray(data.schemes) && data.schemes.length > 0) {
+          SUBSIDY_LIST = data.schemes;
+          localStorage.setItem('krushi_subsidies_cache', JSON.stringify(SUBSIDY_LIST));
+          if (statusEl) {
+            statusEl.textContent = `${SUBSIDY_LIST.length} યોજનાઓ • Live Sync (${data.updated_at || 'અપડેટેડ'})`;
+          }
+          if (countLine) {
+            countLine.textContent = `${SUBSIDY_LIST.length} સબસિડી યોજનાઓની વિગત • ફોટા અને પોર્ટલ લિંક સાથે.`;
+          }
+          renderSubsidyCards();
+          return;
+        }
+      } catch (e) {}
+
+      if (statusEl) {
+        statusEl.textContent = `${SUBSIDY_LIST.length} યોજનાઓ તૈયાર`;
+      }
+      if (countLine) {
+        countLine.textContent = `${SUBSIDY_LIST.length} સબસિડી યોજનાઓની સંપૂર્ણ વિગત અંદર જુઓ.`;
+      }
+      renderSubsidyCards();
+    }
+
+    function setSubsidyCat(cat, el) {
+      SELECTED_SUBSIDY_CAT = cat;
+      document.querySelectorAll('#subsidyCatChips .chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      renderSubsidyCards();
+    }
+
+    function renderSubsidyCards() {
+      const container = document.getElementById('subsidyCardsContainer');
+      const q = (document.getElementById('subsidySearchInput')?.value || '').trim().toLowerCase();
+      if (!container) return;
+
+      const list = SUBSIDY_LIST.filter(item => {
+        const catOk = SELECTED_SUBSIDY_CAT === 'ALL' || (item.category || '') === SELECTED_SUBSIDY_CAT;
+        if (!catOk) return false;
+        if (!q) return true;
+        const blob = [
+          item.title, item.tag, item.category, item.summary,
+          ...(item.benefits || []), ...(item.eligibility || []), ...(item.docs || [])
+        ].join(' ').toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!list.length) {
+        container.innerHTML = '<div class="card"><div class="warn-box">આ શોધ માટે કોઈ સબસિડી મળી નથી.</div></div>';
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="scheme-item" onclick="openSubsidyDetail('${escapeHtml(item.id)}')">
+          <div class="scheme-top">
+            <div>
+              <div class="scheme-name">${escapeHtml(item.title)}</div>
+              <span class="scheme-cat">${escapeHtml(item.category || 'સરકારી સહાય')}</span>
+            </div>
+            <span class="scheme-sub">${escapeHtml(item.tag)}</span>
+          </div>
+          <div class="scheme-desc">${escapeHtml(item.summary)}</div>
+          <div class="scheme-open-link">વિગતવાર માહિતી જુઓ →</div>
+        </div>
+      `).join('');
+    }
+
+    function openSubsidyListPage() {
+      renderSubsidyCards();
+      syncLiveSubsidies(false);
+      const modal = document.getElementById('subsidyListModal');
+      if (modal) {
+        modal.classList.remove('open');
+        void modal.offsetWidth;
+        modal.classList.add('open');
+        modal.scrollTop = 0;
+      }
+    }
+
+    function closeSubsidyListPage() {
+      const modal = document.getElementById('subsidyListModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function openSubsidyDetail(id) {
+      const item = SUBSIDY_LIST.find(s => s.id === id);
+      if (!item) return;
+
+      const topTitle = document.getElementById('detailTopTitle');
+      const body = document.getElementById('subsidyDetailBody');
+      const modal = document.getElementById('subsidyDetailModal');
+
+      const portalName = item.portalName || 'i-Khedut Portal (ગુજરાત સરકાર)';
+      const portalUrl = item.portalUrl || 'https://ikhedut.gujarat.gov.in/';
+      const artSvg = getSubsidyIllustrationSvg(item.id);
+
+      const shareMsg = `🏛️ ${item.title}\n💰 સહાય: ${item.tag}\n📌 ${item.summary}\n🌐 પોર્ટલ: ${portalUrl}\n— કૃષિ મિત્ર ગુજરાત`;
+      const shareKey = registerSharePayload(shareMsg);
+
+      if (topTitle) topTitle.textContent = item.title;
+      if (body) {
+        body.innerHTML = `
+          <div class="detail-hero-box">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div>
+                <div style="font-size:17px;font-weight:800;color:#0f2920;">${escapeHtml(item.title)}</div>
+                <span class="scheme-cat">${escapeHtml(item.category || 'સરકારી સહાય')}</span>
+              </div>
+              <span class="scheme-sub">${escapeHtml(item.tag)}</span>
+            </div>
+            <div class="detail-art-box">${artSvg}</div>
+            <p style="font-size:13px;color:#1e3a2f;margin:10px 0 0;line-height:1.6;font-weight:600;">${escapeHtml(item.summary)}</p>
+            <div class="share-bar">
+              <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 WhatsApp શેર</button>
+              <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+            </div>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-title">💰 સબસિડી અને લાભની વિગત</div>
+            <ul class="detail-list">
+              ${(item.benefits || []).map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-title">✅ કોણ લાભ લઈ શકે? (પાત્રતા)</div>
+            <ul class="detail-list">
+              ${(item.eligibility || []).map(e => `<li>${escapeHtml(e)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-title">📄 જરૂરી દસ્તાવેજો</div>
+            <ul class="detail-list">
+              ${(item.docs || []).map(d => `<li>${escapeHtml(d)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="detail-block">
+            <div class="detail-block-title">📌 ખાસ ધ્યાનમાં રાખવાની બાબત</div>
+            <div style="font-size:12.5px;color:#b45309;line-height:1.6;font-weight:700;">${escapeHtml(item.notes || '')}</div>
+          </div>
+
+          <div class="detail-site-box">
+            <div class="detail-block-title" style="margin-bottom:4px;">🌐 આ સબસિડી ક્યાં મળે? (સત્તાવાર વેબસાઈટ)</div>
+            <div style="font-size:12.5px;font-weight:800;color:#0f2920;">${escapeHtml(portalName)}</div>
+            <a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener" class="detail-site-link">
+              <span>${escapeHtml(portalUrl)}</span>
+              <span>↗</span>
+            </a>
+          </div>
+        `;
+      }
+
+      if (modal) {
+        modal.classList.remove('open');
+        void modal.offsetWidth;
+        modal.classList.add('open');
+        modal.scrollTop = 0;
+      }
+    }
+
+    function closeSubsidyDetailPage() {
+      const modal = document.getElementById('subsidyDetailModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function renderYardCallSection() {
+      const city = getCustomDropdownValue('heroCity') || 'Surat';
+      const info = APMC_CONTACTS[city] || APMC_CONTACTS.Surat;
+      const html = `
+        <div>
+          <div class="yard-call-title">${info.yard}</div>
+          <div class="yard-call-sub">હરાજી અને આવક માહિતી માટે સીધો સંપર્ક</div>
+          <div class="yard-call-num">📞 ${info.displayPhone}</div>
+        </div>
+        <a href="tel:${info.tel}" class="btn-call">📞 કૉલ કરો</a>
+      `;
+
+      const homeBox = document.getElementById('homeYardCallBox');
+      const mandiBox = document.getElementById('mandiYardCallBox');
+      if (homeBox) homeBox.innerHTML = html;
+      if (mandiBox) mandiBox.innerHTML = html;
+    }
+
+    function onCityChange() {
+      renderYardCallSection();
+      loadWeather();
+    }
+
+    const NAV_TAB_ORDER = ['home', 'crops', 'mandi', 'doctor', 'helpline'];
+
+    function openTab(tabName, btnEl) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + tabName);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add('active');
+      }
+
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(b => b.classList.remove('active'));
+      if (btnEl) {
+        btnEl.classList.add('active');
+      } else {
+        const idx = NAV_TAB_ORDER.indexOf(tabName);
+        if (idx >= 0 && navBtns[idx]) navBtns[idx].classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabName === 'mandi' && MANDI_RECORDS.length === 0) {
+        checkLiveMandi(false);
+      }
+      if (tabName === 'calendar') {
+        renderIrrigationCalendar();
+      }
+      if (tabName === 'season') {
+        renderSeasonGuide();
+      }
+      if (tabName === 'helpline') {
+        renderHelplineList();
+      }
+    }
+
+    async function loadWeather() {
+      const city = getCustomDropdownValue('heroCity') || 'Surat';
+      const coord = CITY_COORDS[city] || CITY_COORDS.Surat;
+      const pills = document.getElementById('weatherPills');
+
+      try {
+        const res = await fetch(`./api/weather-proxy.php?lat=${coord.lat}&lon=${coord.lon}`);
+        const json = await res.json();
+
+        const temp =
+          json.current?.temperature_2m ??
+          json.current_weather?.temperature ??
+          null;
+
+        const hum =
+          json.current?.relative_humidity_2m ??
+          null;
+
+        const rain =
+          json.current?.rain ??
+          0;
+
+        pills.innerHTML = `
+          <span class="w-pill">🌡️ તાપમાન: ${temp !== null ? temp + '°C' : 'N/A'}</span>
+          <span class="w-pill">💧 ભેજ: ${hum !== null ? hum + '%' : 'N/A'}</span>
+          <span class="w-pill">🌧️ વરસાદ: ${rain}mm</span>
+        `;
+      } catch (err) {
+        pills.innerHTML = `<span class="w-pill">⚠️ હવામાન લોડ થઈ શક્યું નથી</span>`;
+      }
+    }
+
+    function getField(obj, keys, fallback = '-') {
+      for (const k of keys) {
+        if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+          return String(obj[k]).trim();
+        }
+      }
+      return fallback;
+    }
+
+    function toGujaratiText(rawStr) {
+      if (!rawStr || rawStr === '-') return '-';
+      let clean = String(rawStr).replaceAll('\\/', '/').trim();
+      const lower = clean.toLowerCase();
+      if (GUJ_MAP[lower]) return GUJ_MAP[lower];
+
+      let out = clean;
+      const keys = Object.keys(GUJ_MAP).sort((a, b) => b.length - a.length);
+      for (const key of keys) {
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(^|[^a-zA-Z0-9_])(${escaped})(?=$|[^a-zA-Z0-9_])`, 'gi');
+        out = out.replace(re, (m, prefix) => `${prefix}${GUJ_MAP[key]}`);
+      }
+      return out;
+    }
+
+    function toManPrice(val) {
+      const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+      if (isNaN(num) || num <= 0) return '-';
+      return '₹' + Math.round(num / 5);
+    }
+
+    function setQuickFilter(term, el) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      const inp = document.getElementById('mandiSearch');
+      if (inp) inp.value = term === 'ALL' ? '' : term;
+      renderMandiCards();
+    }
+
+    function renderTrendingMandiHome() {
+      const box = document.getElementById('trendingMandiHomeBox');
+      if (!box) return;
+
+      if (!Array.isArray(MANDI_RECORDS) || MANDI_RECORDS.length === 0) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--text-sub);font-weight:600;">હાલ તાજા APMC ભાવ ઉપલબ્ધ નથી.</div>';
+        return;
+      }
+
+      const priority = ['કપાસ', 'મગફળી', 'તલ', 'સોયાબીન', 'રાયડો', 'જીરું', 'ઘઉં', 'ડુંગળી'];
+      const picked = [];
+      const seen = new Set();
+
+      for (const target of priority) {
+        const found = MANDI_RECORDS.find(r => {
+          const c = toGujaratiText(getField(r, ['Commodity', 'commodity']));
+          return c.includes(target) && !seen.has(c);
+        });
+        if (found) {
+          const cName = toGujaratiText(getField(found, ['Commodity', 'commodity']));
+          seen.add(cName);
+          picked.push(found);
+        }
+        if (picked.length >= 4) break;
+      }
+
+      for (const r of MANDI_RECORDS) {
+        if (picked.length >= 4) break;
+        const cName = toGujaratiText(getField(r, ['Commodity', 'commodity']));
+        if (!seen.has(cName)) {
+          seen.add(cName);
+          picked.push(r);
+        }
+      }
+
+      const summaryLines = [];
+
+      const gridHtml = picked.map(r => {
+        const commodity = toGujaratiText(getField(r, ['Commodity', 'commodity']));
+        const market = toGujaratiText(getField(r, ['Market', 'market']));
+        const modalP = getField(r, ['Modal_Price', 'Modal_x0020_Price', 'modal_price']);
+        const manP = toManPrice(modalP);
+        summaryLines.push(`• ${commodity} (${market}): ₹${modalP}/ક્વિ. (મણ: ${manP})`);
+
+        return `
+          <div class="trend-pill-card" onclick="openTab('mandi', document.querySelectorAll('.nav-btn')[2]); setQuickFilter('${escapeHtml(commodity.split(' ')[0])}', null);">
+            <div class="trend-crop">
+              <span>${escapeHtml(commodity)}</span>
+              <span style="font-size:11px;color:#059669;">↗</span>
+            </div>
+            <div class="trend-price">₹${escapeHtml(modalP)} <span style="font-size:10.5px;font-weight:600;color:var(--text-sub);">/ ક્વિ.</span></div>
+            <div class="trend-sub">મણ: ${escapeHtml(manP)}</div>
+            <div class="trend-yard">📍 ${escapeHtml(market)}</div>
+          </div>
+        `;
+      }).join('');
+
+      const shareText = `📊 આજના મુખ્ય APMC બજાર ભાવ:\n${summaryLines.join('\n')}\n— કૃષિ મિત્ર ગુજરાત`;
+      const shareKey = registerSharePayload(shareText);
+
+      box.innerHTML = `
+        <div class="trend-grid">${gridHtml}</div>
+        <div class="share-bar">
+          <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 WhatsApp માં આજના ભાવ શેર કરો</button>
+          <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+        </div>
+      `;
+    }
+
+    function renderMandiCards() {
+      const box = document.getElementById('liveMandiBox');
+      const inp = document.getElementById('mandiSearch');
+      let q = (inp?.value || '').trim().toLowerCase();
+
+      if (q.includes('@')) {
+        inp.value = '';
+        q = '';
+      }
+
+      const filtered = MANDI_RECORDS.filter(r => {
+        if (!q) return true;
+        const rawCombo = [
+          getField(r, ['Commodity', 'commodity']),
+          getField(r, ['Variety', 'variety']),
+          getField(r, ['Market', 'market']),
+          getField(r, ['District', 'district']),
+          getField(r, ['Grade', 'grade'])
+        ].join(' ');
+        const gujCombo = toGujaratiText(rawCombo);
+        return (rawCombo + ' ' + gujCombo).toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        box.innerHTML = '<div class="warn-box">આ શોધ માટે કોઈ ભાવ મળ્યો નથી.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.slice(0, 60).map(r => {
+        const commodity = toGujaratiText(getField(r, ['Commodity', 'commodity']));
+        const variety = toGujaratiText(getField(r, ['Variety', 'variety']));
+        const market = toGujaratiText(getField(r, ['Market', 'market']));
+        const district = toGujaratiText(getField(r, ['District', 'district']));
+        const grade = toGujaratiText(getField(r, ['Grade', 'grade']));
+        const date = getField(r, ['Arrival_Date', 'arrival_date']).replaceAll('\\/', '/');
+        const minP = getField(r, ['Min_Price', 'Min_x0020_Price', 'min_price']);
+        const maxP = getField(r, ['Max_Price', 'Max_x0020_Price', 'max_price']);
+        const modalP = getField(r, ['Modal_Price', 'Modal_x0020_Price', 'modal_price']);
+
+        const msg = `📊 APMC બજાર ભાવ (${date})\n🌾 પાક: ${commodity} (${variety})\n📍 યાર્ડ: ${market}, ${district}\n💰 મોડલ ભાવ: ₹${modalP}/ક્વિ. (મણ: ${toManPrice(modalP)})\n📉 ન્યૂનતમ: ₹${minP} | 📈 મહત્તમ: ₹${maxP}\n— કૃષિ મિત્ર ગુજરાત`;
+        const shareKey = registerSharePayload(msg);
+
+        return `
+          <div class="mandi-item">
+            <div class="mandi-top">
+              <div class="crop-name">${commodity}</div>
+              <span class="badge">${market}<br>${district}</span>
+            </div>
+            <div class="mandi-meta">
+              જાત: <strong>${variety}</strong> • ગ્રેડ: <strong>${grade}</strong> • તારીખ: <strong>${date}</strong>
+            </div>
+            <div class="price-grid">
+              <div class="price-box">
+                <div class="price-lbl">ન્યૂનતમ (ક્વિ.)</div>
+                <div class="price-val">₹${minP}</div>
+                <div class="price-sub">મણ: ${toManPrice(minP)}</div>
+              </div>
+              <div class="price-box modal-box">
+                <div class="price-lbl">મોડલ ભાવ (ક્વિ.)</div>
+                <div class="price-val">₹${modalP}</div>
+                <div class="price-sub">મણ: ${toManPrice(modalP)}</div>
+              </div>
+              <div class="price-box">
+                <div class="price-lbl">મહત્તમ (ક્વિ.)</div>
+                <div class="price-val">₹${maxP}</div>
+                <div class="price-sub">મણ: ${toManPrice(maxP)}</div>
+              </div>
+            </div>
+            <div class="share-bar">
+              <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 WhatsApp શેર</button>
+              <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function checkLiveMandi(forceRefresh = false) {
+      const box = document.getElementById('liveMandiBox');
+      if (box) box.innerHTML = 'બજાર ભાવ લોડ થઈ રહ્યા છે...';
+
+      try {
+        const url = './api/mandi-proxy.php' + (forceRefresh ? '?refresh=' + Date.now() : '');
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (Array.isArray(data.records) && data.records.length > 0) {
+          MANDI_RECORDS = data.records;
+          renderMandiCards();
+          renderTrendingMandiHome();
+        } else {
+          if (box) box.innerHTML = `<div class="warn-box">${data.message || 'હાલ કોઈ ભાવ મળ્યો નથી.'}</div>`;
+          renderTrendingMandiHome();
+        }
+      } catch (e) {
+        if (box) box.innerHTML = '<div class="warn-box">સર્વર પરથી ભાવ લોડ થઈ શક્યા નથી.</div>';
+        renderTrendingMandiHome();
+      }
+    }
+
+    function selectFertCrop(cropKey, btnEl) {
+      SELECTED_FERT_CROP = cropKey;
+      document.querySelectorAll('#cropPillGrid .crop-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      calcFertilizer();
+    }
+
+    function setVigha(val) {
+      const inp = document.getElementById('vighaInput');
+      if (inp) inp.value = val;
+      calcFertilizer();
+    }
+
+    function calcFertilizer() {
+      const v = parseFloat(document.getElementById('vighaInput').value) || 0;
+      const d = CROP_FERT_DATA[SELECTED_FERT_CROP] || CROP_FERT_DATA.cotton;
+      const box = document.getElementById('fertResult');
+
+      if (v <= 0) {
+        box.innerHTML = '<div class="warn-box">કૃપા કરીને 0 કરતાં વધારે વીઘા નાખો.</div>';
+        return;
+      }
+
+      const dapKg = +(v * d.dap).toFixed(1);
+      const ureaKg = +(v * d.urea).toFixed(1);
+      const mopKg = +(v * d.mop).toFixed(1);
+
+      const dapBags = (dapKg / 50).toFixed(1);
+      const ureaBags = (ureaKg / 45).toFixed(1);
+      const mopBags = (mopKg / 50).toFixed(1);
+
+      const shareMsg = `🌾 ખાતર અને બિયારણ ગણતરી (${d.name} • ${v} વીઘા)\n• DAP: ${dapKg} kg (~${dapBags} થેલી)\n• યુરિયા: ${ureaKg} kg (~${ureaBags} થેલી)\n• પોટાશ (MOP): ${mopKg > 0 ? mopKg + ' kg (~' + mopBags + ' થેલી)' : 'જરૂર નથી'}\n• બિયારણ: ${d.seedPerVigha} પ્રતિ વીઘા\n— કૃષિ મિત્ર ગુજરાત`;
+      const shareKey = registerSharePayload(shareMsg);
+
+      box.innerHTML = `
+        <div class="fert-stat-grid">
+          <div class="fert-stat-card highlight">
+            <div class="fs-lbl">DAP ખાતર</div>
+            <div class="fs-kg">${dapKg} kg</div>
+            <div class="fs-bag">~${dapBags} થેલી (50kg)</div>
+          </div>
+          <div class="fert-stat-card highlight">
+            <div class="fs-lbl">યુરિયા (Urea)</div>
+            <div class="fs-kg">${ureaKg} kg</div>
+            <div class="fs-bag">~${ureaBags} થેલી (45kg)</div>
+          </div>
+          <div class="fert-stat-card">
+            <div class="fs-lbl">પોટાશ (MOP)</div>
+            <div class="fs-kg">${mopKg > 0 ? mopKg + ' kg' : 'જરૂર નથી'}</div>
+            <div class="fs-bag">${mopKg > 0 ? '~' + mopBags + ' થેલી (50kg)' : '0 થેલી'}</div>
+          </div>
+        </div>
+
+        <div class="stage-box" style="margin-bottom:10px;">
+          <div class="stage-title">🌱 બિયારણ અને તબક્કાવાર ખાતર માર્ગદર્શન (${d.name} • ${v} વીઘા)</div>
+          <div class="stage-step">
+            <span class="stage-badge">બિયારણ</span>
+            <div>પ્રતિ વીઘા: <strong>${d.seedPerVigha}</strong></div>
+          </div>
+          <div class="stage-step">
+            <span class="stage-badge">પાયાનું</span>
+            <div>${d.basalNote}</div>
+          </div>
+          <div class="stage-step">
+            <span class="stage-badge">પહેલો હપ્તો</span>
+            <div>${d.topNote1}</div>
+          </div>
+          <div class="stage-step">
+            <span class="stage-badge">બીજો હપ્તો</span>
+            <div>${d.topNote2}</div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          💡 <strong>ખાસ સલાહ:</strong> ${d.tip}
+        </div>
+
+        <div class="share-bar">
+          <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 ખાતર હિસાબ WhatsApp શેર કરો</button>
+          <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+        </div>
+      `;
+    }
+
+    function handleCropPhotoSelect(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      SELECTED_CROP_FILE = file;
+      const wrap = document.getElementById('photoPreviewWrap');
+      const img = document.getElementById('photoPreviewImg');
+      if (wrap && img) {
+        img.src = URL.createObjectURL(file);
+        wrap.style.display = 'block';
+      }
+      document.getElementById('doctorResult').innerHTML = '';
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise(function (resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const parts = String(reader.result || '').split(',');
+          resolve(parts[1] || '');
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function diagnoseCrop() {
+      const out = document.getElementById('doctorResult');
+
+      if (!SELECTED_CROP_FILE) {
+        out.innerHTML = '<div class="warn-box">પહેલા કેમેરાથી ફોટો પાડો અથવા ગેલેરીમાંથી પસંદ કરો.</div>';
+        return;
+      }
+
+      out.innerHTML = '<div class="warn-box" style="background:#ecfdf5;border-color:#6ee7b7;color:#047857;">🔬 ફોટો તપાસાઈ રહ્યો છે...</div>';
+
+      try {
+        const base64Data = await readFileAsBase64(SELECTED_CROP_FILE);
+        const mimeType = SELECTED_CROP_FILE.type || 'image/jpeg';
+
+        const res = await fetch('./api/doctor-proxy.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            image: base64Data,
+            mimeType: mimeType
+          })
+        });
+
+        const data = await res.json();
+
+        if (data.status !== 'ok' || !data.reply) {
+          out.innerHTML = '<div class="warn-box">⚠️ ' + (data.message || 'તપાસમાં તકલીફ આવી.') + '</div>';
+          return;
+        }
+
+        const plainReply = data.reply.replace(/\*\*/g, '');
+        const shareKey = registerSharePayload(`🩺 AI પાક ડોક્ટર સલાહ:\n\n${plainReply}\n\n— કૃષિ મિત્ર ગુજરાત`);
+
+        const formatted = data.reply
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+
+        out.innerHTML =
+          '<div class="warn-box" style="background:#ecfdf5;border-color:#6ee7b7;color:#064e3b;line-height:1.6;">' +
+          '<strong>🩺 પાક ડોક્ટર સલાહ:</strong><br><br>' +
+          formatted +
+          '</div>' +
+          `<div class="share-bar">
+            <button type="button" class="btn-share-wa" onclick="shareContent('${shareKey}', 'wa')">📤 સલાહ WhatsApp શેર કરો</button>
+            <button type="button" class="btn-share-sms" onclick="shareContent('${shareKey}', 'sms')">💬 SMS</button>
+          </div>`;
+      } catch (err) {
+        out.innerHTML = '<div class="warn-box">⚠️ સર્વર સાથે જોડાણ થઈ શક્યું નથી.</div>';
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
+    }
+
+    function addKhataEntry() {
+      const note = document.getElementById('khataNote').value.trim();
+      const amt = parseFloat(document.getElementById('khataAmt').value) || 0;
+      const type = getCustomDropdownValue('khataType') || 'expense';
+      if (!note || amt <= 0) return;
+
+      KHATA_ITEMS.push({ note, amt, type });
+      localStorage.setItem('krushi_khata', JSON.stringify(KHATA_ITEMS));
+      document.getElementById('khataNote').value = '';
+      document.getElementById('khataAmt').value = '';
+      renderKhata();
+    }
+
+    function deleteKhataEntry(idx) {
+      KHATA_ITEMS.splice(idx, 1);
+      localStorage.setItem('krushi_khata', JSON.stringify(KHATA_ITEMS));
+      renderKhata();
+    }
+
+    function resetKhataAll() {
+      if (!confirm('શું તમે બધો હિસાબ સાફ કરવા માંગો છો?')) return;
+      KHATA_ITEMS = [];
+      localStorage.removeItem('krushi_khata');
+      renderKhata();
+    }
+
+    function renderKhata() {
+      let inc = 0, exp = 0;
+      KHATA_ITEMS.forEach(i => i.type === 'income' ? inc += i.amt : exp += i.amt);
+      const net = inc - exp;
+      document.getElementById('khataSummary').innerHTML =
+        `કુલ આવક: ₹${inc} | કુલ ખર્ચ: ₹${exp} | ચોખ્ખો નફો/ખોટ: ₹${net}`;
+
+      const listEl = document.getElementById('khataList');
+      const resetBtn = document.getElementById('khataResetBtn');
+      if (!listEl) return;
+
+      if (!KHATA_ITEMS.length) {
+        listEl.innerHTML = '<div style="font-size:12px;color:var(--text-sub);font-weight:600;">હજી કોઈ હિસાબ નોંધાયો નથી.</div>';
+        if (resetBtn) resetBtn.style.display = 'none';
+        return;
+      }
+
+      if (resetBtn) resetBtn.style.display = 'block';
+      listEl.innerHTML = KHATA_ITEMS.map((item, idx) => {
+        const sign = item.type === 'income' ? '+' : '-';
+        const color = item.type === 'income' ? '#059669' : '#e11d48';
+        return `
+          <div class="khata-row">
+            <div>
+              <strong>${escapeHtml(item.note)}</strong><br>
+              <span style="font-weight:800;color:${color};">${sign}₹${item.amt}</span>
+            </div>
+            <button type="button" class="khata-del" onclick="deleteKhataEntry(${idx})">🗑️ ભૂંસો</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    renderYardCallSection();
+    loadWeather();
+    calcFertilizer();
+    renderKhata();
+    renderIrrigationCalendar();
+    renderSeasonGuide();
+    renderHelplineList();
+    syncLiveSubsidies(false);
+    checkLiveMandi(false);
+    initFarmerAuth();
+  </script>
+</body>
+
+</html>
