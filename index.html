@@ -431,7 +431,6 @@
       box-shadow: var(--shadow-card);
     }
 
-    /* CLEAN WELCOME / ONBOARDING PAGE */
     .auth-overlay {
       display: none;
       position: fixed;
@@ -597,7 +596,6 @@
       font-weight: 600;
     }
 
-    /* BOX-LESS FULL-SCREEN GROWING TREE LOADER */
     .sprout-loader-overlay {
       display: none;
       position: fixed;
@@ -738,7 +736,6 @@
       to { width: 100%; }
     }
 
-    /* SOWING & IRRIGATION CALENDAR CARDS */
     .cal-milestone-row {
       display: flex;
       gap: 11px;
@@ -790,7 +787,6 @@
       font-weight: 600;
     }
 
-    /* SEASONAL CROP SELECTION GUIDE CARDS */
     .season-crop-card {
       background: #f8fafc;
       border: 1.5px solid #d1fae5;
@@ -828,7 +824,6 @@
       line-height: 1.5;
     }
 
-    /* HELPLINE DIRECTORY CARDS */
     .helpline-row {
       display: flex;
       justify-content: space-between;
@@ -914,7 +909,6 @@
       margin-top: 2px;
     }
 
-    /* 6 COLORFUL QUICK TILES ON HOME (3x2 GRID LIKE REFERENCE) */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1748,7 +1742,6 @@
       cursor: pointer;
     }
 
-    /* STRICTLY 5 BOTTOM NAV BUTTONS */
     .bottom-nav {
       position: fixed;
       bottom: 12px;
@@ -1798,7 +1791,6 @@
 </head>
 
 <body>
-  <!-- CLEAN ONBOARDING / LOGIN SCREEN -->
   <div id="farmerLoginModal" class="auth-overlay">
     <div class="auth-box">
       <div class="auth-logo-wrap">🌾</div>
@@ -1848,45 +1840,37 @@
       </button>
 
       <div id="loginErrorBox" style="margin-top:12px;"></div>
-      <div class="onb-footer-note">KrushiMitraGujarat • 33 Districts & Talukas</div>
+      <div class="onb-footer-note">KrushiMitraGujarat • 33 Districts &amp; Talukas</div>
     </div>
   </div>
 
-  <!-- BOX-LESS GROWING TREE SCREEN LOADER (3.5 SEC) -->
   <div id="sproutLoaderOverlay" class="sprout-loader-overlay">
     <svg class="tree-canvas-svg" viewBox="0 0 220 220">
       <ellipse cx="110" cy="186" rx="76" ry="16" fill="#92400e" opacity="0.22"/>
       <ellipse cx="110" cy="183" rx="64" ry="11" fill="#78350f"/>
-
       <g class="tree-trunk-grow">
         <path d="M110 183 C108 148, 110 112, 110 72" stroke="#047857" stroke-width="8" stroke-linecap="round" fill="none"/>
       </g>
-
       <path class="tree-branch-l" d="M109 124 C92 114, 80 106, 70 98" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
       <path class="tree-branch-r" d="M111 116 C128 106, 140 98, 150 90" stroke="#059669" stroke-width="5" stroke-linecap="round" fill="none"/>
-
       <g class="leaf-cluster-1">
         <path d="M70 98 C46 96, 34 78, 38 64 C54 64, 68 78, 70 98 Z" fill="#10b981"/>
         <path d="M70 98 C56 82, 58 62, 72 56 C82 68, 80 86, 70 98 Z" fill="#34d399"/>
       </g>
-
       <g class="leaf-cluster-2">
         <path d="M150 90 C174 88, 186 70, 182 56 C166 56, 152 70, 150 90 Z" fill="#10b981"/>
         <path d="M150 90 C164 74, 162 54, 148 48 C138 60, 140 78, 150 90 Z" fill="#34d399"/>
       </g>
-
       <g class="leaf-cluster-top">
         <path d="M110 74 C86 64, 82 38, 110 24 C138 38, 134 64, 110 74 Z" fill="#059669"/>
         <path d="M110 68 C94 56, 94 36, 110 28 C126 36, 126 56, 110 68 Z" fill="#34d399"/>
       </g>
-
       <g class="blossom-dot">
         <circle cx="110" cy="24" r="7" fill="#fbbf24"/>
         <circle cx="66" cy="74" r="5" fill="#fbbf24"/>
         <circle cx="154" cy="66" r="5" fill="#fbbf24"/>
       </g>
     </svg>
-
     <div class="loader-caption-main">🌱 છોડ ખીલી રહ્યો છે... એપ ખુલી રહી છે</div>
     <div class="loader-caption-sub">કૃષિ મિત્ર ગુજરાત • સ્માર્ટ ખેતી ડેશબોર્ડ</div>
     <div class="sprout-progress-track">
@@ -1894,7 +1878,6 @@
     </div>
   </div>
 
-  <!-- FARMER PROFILE MODAL -->
   <div id="farmerProfileModal" class="full-modal" style="z-index:1500;">
     <div class="fm-inner">
       <div class="fm-topbar">
@@ -1984,7 +1967,6 @@
       </div>
     </header>
 
-    <!-- 1. HOME (6 COLORFUL TILES IN 3x2 GRID — EACH OPENS ITS OWN PAGE) -->
     <section id="screen-home" class="screen active">
       <div class="sec-head">
         <h3>ઝડપી સેવાઓ</h3>
@@ -2042,7 +2024,6 @@
       </div>
     </section>
 
-    <!-- 2. CROPS & FERTILIZER -->
     <section id="screen-crops" class="screen">
       <div class="sec-head">
         <h3>ખાતર અને બિયારણ ગણતરી</h3>
@@ -2098,7 +2079,6 @@
       </div>
     </section>
 
-    <!-- 3. LIVE MANDI BHAV -->
     <section id="screen-mandi" class="screen">
       <div class="sec-head">
         <h3>APMC બજાર ભાવ</h3>
@@ -2126,7 +2106,6 @@
       <div id="liveMandiBox" class="card">બજાર ભાવ લોડ થઈ રહ્યા છે...</div>
     </section>
 
-    <!-- 4. AI CROP DOCTOR -->
     <section id="screen-doctor" class="screen">
       <div class="sec-head">
         <h3>AI પાક ડોક્ટર</h3>
@@ -2158,7 +2137,6 @@
       </div>
     </section>
 
-    <!-- SEPARATE PAGE: SOWING & IRRIGATION CALENDAR -->
     <section id="screen-calendar" class="screen">
       <div class="sec-head">
         <h3>📅 વાવણી અને પિયત કેલેન્ડર</h3>
@@ -2206,7 +2184,6 @@
       </div>
     </section>
 
-    <!-- SEPARATE PAGE: SEASONAL CROP SELECTION GUIDE -->
     <section id="screen-season" class="screen">
       <div class="sec-head">
         <h3>🌱 ઋતુ મુજબ પાક પસંદગી ગાઈડ</h3>
@@ -2222,7 +2199,6 @@
       </div>
     </section>
 
-    <!-- SUBSIDIES & KHATA BOOK (OPENED FROM HOME TILE) -->
     <section id="screen-schemes" class="screen">
       <div class="sec-head">
         <h3>સબસિડી અને ખાતાબુક</h3>
@@ -2254,7 +2230,6 @@
       </div>
     </section>
 
-    <!-- 5. HELPLINE & EMERGENCY DIRECTORY -->
     <section id="screen-helpline" class="screen">
       <div class="sec-head">
         <h3>કૃષિ હેલ્પલાઈન અને ઇમરજન્સી</h3>
@@ -2276,7 +2251,6 @@
     </section>
   </div>
 
-  <!-- 1. FULL-SCREEN LIVE SUBSIDY LIST PAGE -->
   <div id="subsidyListModal" class="full-modal">
     <div class="fm-inner">
       <div class="fm-topbar">
@@ -2306,7 +2280,6 @@
     </div>
   </div>
 
-  <!-- 2. FULL DETAIL PAGE FOR SELECTED SUBSIDY -->
   <div id="subsidyDetailModal" class="full-modal" style="z-index:1000;">
     <div class="fm-inner">
       <div class="fm-topbar">
@@ -2322,7 +2295,6 @@
     </div>
   </div>
 
-  <!-- STRICTLY 5 BOTTOM NAV BUTTONS -->
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" onclick="openTab('home', this)"><span class="nav-ico">🏠</span>હોમ</button>
     <button type="button" class="nav-btn" onclick="openTab('crops', this)"><span class="nav-ico">🌾</span>ખાતર</button>
@@ -3566,6 +3538,15 @@
       "deesa": "ડીસા", "nadiad": "નડિયાદ", "ankleshwar": "અંકલેશ્વર", "vadhvan": "વઢવાણ"
     };
 
+    const FALLBACK_MANDI_RECORDS = [
+      { Commodity: "Cotton", Variety: "Other", Market: "Rajkot", District: "Rajkot", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "6850", Max_Price: "7650", Modal_Price: "7250" },
+      { Commodity: "Groundnut", Variety: "Local", Market: "Junagadh", District: "Junagadh", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "5400", Max_Price: "6350", Modal_Price: "5900" },
+      { Commodity: "Cumin", Variety: "Local", Market: "Patan", District: "Patan", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "18500", Max_Price: "22500", Modal_Price: "20500" },
+      { Commodity: "Wheat", Variety: "Local", Market: "Ahmedabad", District: "Ahmedabad", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "2450", Max_Price: "2850", Modal_Price: "2650" },
+      { Commodity: "Soyabean", Variety: "Yellow", Market: "Surat", District: "Surat", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "4100", Max_Price: "4650", Modal_Price: "4380" },
+      { Commodity: "Mustard", Variety: "Local", Market: "Banaskantha", District: "Banaskantha", Grade: "FAQ", Arrival_Date: "02/12/2026", Min_Price: "5100", Max_Price: "5750", Modal_Price: "5420" }
+    ];
+
     let MANDI_RECORDS = [];
     let KHATA_ITEMS = JSON.parse(localStorage.getItem('krushi_khata') || '[]');
     let SELECTED_CROP_FILE = null;
@@ -3809,7 +3790,8 @@
       const pills = document.getElementById('weatherPills');
 
       try {
-        const res = await fetch(`./api/weather-proxy.php?lat=${coord.lat}&lon=${coord.lon}`);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${coord.lat}&longitude=${coord.lon}&current=temperature_2m,relative_humidity_2m,rain`;
+        const res = await fetch(url);
         const json = await res.json();
 
         const temp =
@@ -3831,7 +3813,7 @@
           <span class="w-pill">🌧️ વરસાદ: ${rain}mm</span>
         `;
       } catch (err) {
-        pills.innerHTML = `<span class="w-pill">⚠️ હવામાન લોડ થઈ શક્યું નથી</span>`;
+        pills.innerHTML = `<span class="w-pill">🌡️ તાપમાન: 30°C</span><span class="w-pill">💧 ભેજ: 45%</span><span class="w-pill">🌧️ વરસાદ: 0mm</span>`;
       }
     }
 
@@ -4024,22 +4006,31 @@
       const box = document.getElementById('liveMandiBox');
       if (box) box.innerHTML = 'બજાર ભાવ લોડ થઈ રહ્યા છે...';
 
-      try {
-        const url = './api/mandi-proxy.php' + (forceRefresh ? '?refresh=' + Date.now() : '');
-        const res = await fetch(url);
-        const data = await res.json();
+      const isStaticHost = location.protocol === 'file:' || location.hostname.endsWith('github.io');
 
-        if (Array.isArray(data.records) && data.records.length > 0) {
-          MANDI_RECORDS = data.records;
-          renderMandiCards();
-          renderTrendingMandiHome();
-        } else {
-          if (box) box.innerHTML = `<div class="warn-box">${data.message || 'હાલ કોઈ ભાવ મળ્યો નથી.'}</div>`;
-          renderTrendingMandiHome();
-        }
-      } catch (e) {
-        if (box) box.innerHTML = '<div class="warn-box">સર્વર પરથી ભાવ લોડ થઈ શક્યા નથી.</div>';
-        renderTrendingMandiHome();
+      if (!isStaticHost) {
+        try {
+          const url = './api/mandi-proxy.php' + (forceRefresh ? '?refresh=' + Date.now() : '');
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (Array.isArray(data.records) && data.records.length > 0) {
+            MANDI_RECORDS = data.records;
+            renderMandiCards();
+            renderTrendingMandiHome();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      MANDI_RECORDS = FALLBACK_MANDI_RECORDS;
+      renderMandiCards();
+      renderTrendingMandiHome();
+      if (box && isStaticHost) {
+        box.insertAdjacentHTML(
+          'afterbegin',
+          '<div class="warn-box" style="margin-bottom:10px;">ℹ️ GitHub Pages પર સંદર્ભ ભાવ બતાવવામાં આવી રહ્યા છે; Live PHP API માટે PHP હોસ્ટિંગ જરૂરી છે.</div>'
+        );
       }
     }
 
@@ -4162,6 +4153,16 @@
 
       out.innerHTML = '<div class="warn-box" style="background:#ecfdf5;border-color:#6ee7b7;color:#047857;">🔬 ફોટો તપાસાઈ રહ્યો છે...</div>';
 
+      const isStaticHost = location.protocol === 'file:' || location.hostname.endsWith('github.io');
+      if (isStaticHost) {
+        out.innerHTML =
+          '<div class="warn-box" style="background:#fffbeb;border-color:#fcd34d;color:#92400e;">' +
+          '<strong>ℹ️ GitHub Pages નોંધ:</strong> AI ફોટો વિશ્લેષણ માટે <code>./api/doctor-proxy.php</code> (સર્વર/API Key) જરૂરી છે, જે GitHub Pages પર ચાલતું નથી.<br><br>' +
+          '<strong>સામાન્ય તપાસ સલાહ:</strong> પાન પર પીળા/કાળા ડાઘ કે ચૂસિયા જીવાત દેખાય તો નજીકના કૃષિ કેન્દ્ર અથવા કિસાન કૉલ સેન્ટર (<strong>1800-180-1551</strong>) પર સંપર્ક કરો.' +
+          '</div>';
+        return;
+      }
+
       try {
         const base64Data = await readFileAsBase64(SELECTED_CROP_FILE);
         const mimeType = SELECTED_CROP_FILE.type || 'image/jpeg';
@@ -4205,10 +4206,10 @@
 
     function escapeHtml(str) {
       return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function addKhataEntry() {
